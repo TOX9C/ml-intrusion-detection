@@ -1,0 +1,13 @@
+task,training set,model,accuracy,macro_f1,weighted_f1,seconds
+binary,all rows,Logistic Regression,0.8672,0.8633,0.8656,3.0
+binary,all rows,Decision Tree,0.8615,0.8558,0.8587,2.6
+binary,all rows,Random Forest,0.8923,0.8885,0.8906,15.0
+binary,duplicates removed,Logistic Regression,0.8395,0.8298,0.8339,4.1
+binary,duplicates removed,Decision Tree,0.8688,0.8639,0.8665,1.9
+binary,duplicates removed,Random Forest,0.8744,0.8686,0.8714,8.4
+multi-class,all rows,Logistic Regression,0.6202,0.3561,0.685,116.3
+multi-class,all rows,Decision Tree,0.7235,0.4889,0.7619,3.2
+multi-class,all rows,Random Forest,0.6948,0.5118,0.7449,23.5
+multi-class,duplicates removed,Logistic Regression,0.6149,0.3498,0.6795,53.0
+multi-class,duplicates removed,Decision Tree,0.7201,0.4955,0.757,2.4
+multi-class,duplicates removed,Random Forest,0.6856,0.5107,0.7381,13.3

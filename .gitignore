@@ -1,0 +1,13 @@
+# Python / Jupyter
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Too big for Git: notebook 01 downloads the data, notebook 08 rebuilds the model
+ml-ids/data/
+ml-ids/models/
+
+# OS and Office temp files
+.DS_Store
+~$*

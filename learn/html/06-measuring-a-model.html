@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring a model · Learn ML-IDS</title>
+<meta name="description" content="Accuracy, precision, recall, F1, macro-F1 and the confusion matrix">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the lesson</a>
+<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
+  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
+  <ol class="lessons">
+<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="04-preparing-the-data.html" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="06-measuring-a-model.html" class="current" aria-current="page" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="07-reading-our-results.html" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="08-decisions.html" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="12-tuning.html" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="13-final-evaluation.html" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="14-cicids2017.html" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="15-report-and-defense.html" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
+  </ol>
+  <button class="theme" type="button">Switch light / dark</button>
+</aside>
+<main id="content">
+<header class="lesson-head">
+  <p class="kicker">Lesson 6 · 30 min<span class="chip">D5</span></p>
+  <h1>Measuring a model</h1>
+  <p class="outcome">After this you can explain: Accuracy, precision, recall, F1, macro-F1 and the confusion matrix</p>
+</header>
+<div class="lesson-grid">
+  <article class="prose">
+
+<p><strong>Goal:</strong> understand every score we report and why accuracy alone lies.
+Code: <code>ml-ids/src/evaluate.py</code>. All numbers below are from our Random Forest on the official test set.</p>
+<hr />
+<h2 id="61-accuracy-and-why-it-lies">6.1 Accuracy, and why it lies</h2>
+<p><strong>Accuracy = correct predictions ÷ all predictions.</strong> It sounds perfect, but try this "model" that
+ignores the data completely and always answers <em>Normal</em>:</p>
+<table>
+<thead>
+<tr>
+<th>"Always say Normal" on our test set</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td><strong>45%</strong> (because 45% of test rows are Normal)</td>
+</tr>
+<tr>
+<td>Attacks caught</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Imagine an even more lopsided dataset, say 99% normal. "Always normal" would score 99% accuracy and be
+useless. This is real: published models scored 99.8% accuracy while detecting <strong>zero</strong> Heartbleed attacks.
+Accuracy rewards getting the big classes right and ignores the small ones. In security, the small ones are
+often what matters.</p>
+<h2 id="62-the-confusion-matrix-where-every-prediction-went">6.2 The confusion matrix: where every prediction went</h2>
+<p>A table: <strong>rows = the true class</strong>, <strong>columns = what the model guessed</strong>. The diagonal is correct; everything
+off the diagonal is a mistake, and it shows <em>which</em> mistake. Figure <code>figures/07_confusion_matrix_random_forest.png</code>.</p>
+<figure class="chart"><a class="zoom" href="figures/07_confusion_matrix_random_forest.png"><img alt="Chart 07: confusion matrix random forest" loading="lazy" src="figures/07_confusion_matrix_random_forest.png" /></a><figcaption>Chart 07: confusion matrix random forest · click to enlarge</figcaption></figure><p>Two lines from ours:</p>
+<table>
+<thead>
+<tr>
+<th>True ↓ / Predicted →</th>
+<th>Backdoor</th>
+<th>DoS</th>
+<th>Analysis</th>
+<th>…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DoS</strong> (4,089 flows)</td>
+<td><strong>2,378</strong></td>
+<td>746</td>
+<td>98</td>
+<td>…</td>
+</tr>
+<tr>
+<td><strong>Analysis</strong> (677 flows)</td>
+<td><strong>398</strong></td>
+<td>92</td>
+<td>15</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<p>So most DoS flows were called Backdoor. Accuracy would never tell you that.</p>
+<h2 id="63-precision-and-recall-two-different-questions">6.3 Precision and recall: two different questions</h2>
+<p>Take one class, say <strong>Backdoor</strong>:</p>
+<ul>
+<li><strong>Recall:</strong> of all the <em>real</em> Backdoor flows, how many did we catch?<blockquote>
+<p>"Did the alarm go off for every burglar?"</p>
+</blockquote>
+</li>
+<li><strong>Precision:</strong> of all the flows we <em>called</em> Backdoor, how many really were?<blockquote>
+<p>"When the alarm goes off, is it really a burglar?"</p>
+</blockquote>
+</li>
+</ul>
+<p>Our Random Forest on Backdoor: <strong>recall 0.57, precision 0.05</strong>. It catches more than half of the real
+backdoors, but only 1 in 20 of its "Backdoor!" alarms is correct. That's the over-guessing side effect from
+Lesson 5.</p>
+<p>Compare <strong>Generic</strong>: precision 1.00, recall 0.97. Almost perfect.</p>
+<p>There's always a trade-off. Guess a class more often and recall goes up but precision goes down, and the
+reverse.</p>
+<h2 id="64-f1-one-number-for-both">6.4 F1: one number for both</h2>
+<p><strong>F1</strong> combines precision and recall into one number between 0 and 1. It's a special average that stays
+low if <em>either</em> one is low:</p>
+<pre><code>F1 = 2 × precision × recall ÷ (precision + recall)
+Backdoor: 2 × 0.05 × 0.57 ÷ (0.05 + 0.57) ≈ 0.09
+</code></pre>
+<p>A simple average would give 0.31 and hide the problem. F1 says 0.09, which is honest.</p>
+<h2 id="65-macro-f1-vs-weighted-f1-decision-d5">6.5 Macro-F1 vs weighted-F1 (Decision D5)</h2>
+<p>We have 10 classes, so 10 F1 scores. Two ways to combine them:</p>
+<ul>
+<li><strong>Macro-F1:</strong> a plain average. <strong>Every class counts equally</strong>, so Worms (44 test rows) counts as much as
+  Normal (37,000).</li>
+<li><strong>Weighted-F1:</strong> each class counts by how many rows it has, so big classes dominate.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Our Random Forest</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>0.695</td>
+</tr>
+<tr>
+<td>Weighted-F1</td>
+<td>0.745</td>
+</tr>
+<tr>
+<td><strong>Macro-F1</strong></td>
+<td><strong>0.512</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Same model, same predictions, very different numbers. Weighted-F1 looks better because the big classes
+(Generic, Normal) are done well. Macro-F1 is lower because it doesn't let the rare classes hide.</p>
+<p><strong>D5, our choice:</strong> <strong>macro-F1 is our headline number</strong>, always reported with per-class F1 and the confusion
+matrix. We also report accuracy and weighted-F1, because many papers do and we want to be comparable.
+"Always Normal" gets macro-F1 <strong>0.06</strong>, which shows exactly how useless it is.</p>
+<h2 id="66-cheat-sheet">6.6 Cheat sheet</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Question it answers</th>
+<th>Fooled by imbalance?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>How often is it right overall?</td>
+<td><strong>Yes, badly</strong></td>
+</tr>
+<tr>
+<td>Precision (per class)</td>
+<td>When it says X, is it really X?</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Recall (per class)</td>
+<td>Of all real X, how many did it find?</td>
+<td>—</td>
+</tr>
+<tr>
+<td>F1 (per class)</td>
+<td>Balance of the two, for one class</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Weighted-F1</td>
+<td>Average F1, big classes count more</td>
+<td>Partly</td>
+</tr>
+<tr>
+<td><strong>Macro-F1</strong></td>
+<td>Average F1, all classes equal</td>
+<td><strong>No</strong> — our headline</td>
+</tr>
+<tr>
+<td>Confusion matrix</td>
+<td>Exactly which mistakes?</td>
+<td>No — shows everything</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 class="section-check" id="check-yourself">Check yourself</h2>
+<ol class="check-list">
+<li>A model gets 95% accuracy on data that's 95% normal. What should you suspect?</li>
+<li>Explain precision and recall to your grandmother using a smoke alarm.</li>
+<li>Why is Backdoor's F1 (0.09) so much lower than the simple average of its precision and recall?</li>
+<li>Why is our weighted-F1 higher than our macro-F1?</li>
+</ol>
+<hr />
+<h2 class="section-qa" id="questions-answers">Questions &amp; answers</h2>
+<blockquote>
+<p>Add questions at the bottom. Format: <strong>Q (date, name):</strong> ... then <strong>A:</strong> ...</p>
+</blockquote>
+<p class="qa-q"><strong>Q (2026-11-27, Claude, an expected question):</strong> For an IDS, which matters more, precision or recall?</p>
+<p class="qa-a"><strong>A:</strong> It depends on the cost. Missing a real attack (low recall) can mean a break-in. Too many false alarms
+(low precision) means analysts stop trusting the system and ignore it. Real security teams usually want
+high recall on dangerous attacks with an acceptable number of false alarms. That's why we show both and
+don't hide behind one number.</p>
+<button class="mark-read" type="button" data-page="06-measuring-a-model.html">Mark this lesson as read</button>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="05-the-models.html"><small>Previous</small>The models</a><a class="next" href="07-reading-our-results.html"><small>Next</small>Reading our results</a></nav>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#61-accuracy-and-why-it-lies">6.1 Accuracy, and why it lies</a></li><li><a href="#62-the-confusion-matrix-where-every-prediction-went">6.2 The confusion matrix: where every prediction went</a></li><li><a href="#63-precision-and-recall-two-different-questions">6.3 Precision and recall: two different questions</a></li><li><a href="#64-f1-one-number-for-both">6.4 F1: one number for both</a></li><li><a href="#65-macro-f1-vs-weighted-f1-decision-d5">6.5 Macro-F1 vs weighted-F1 (Decision D5)</a></li><li><a href="#66-cheat-sheet">6.6 Cheat sheet</a></li><li><a href="#check-yourself">Check yourself</a></li><li><a href="#questions-answers">Questions &amp; answers</a></li></ol></nav>
+</div>
+</main>
+<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>

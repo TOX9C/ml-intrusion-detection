@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparing the data · Learn ML-IDS</title>
+<meta name="description" content="The problems we found in the data and how we fixed each one">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the lesson</a>
+<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
+  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
+  <ol class="lessons">
+<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="04-preparing-the-data.html" class="current" aria-current="page" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="06-measuring-a-model.html" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="07-reading-our-results.html" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="08-decisions.html" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="12-tuning.html" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="13-final-evaluation.html" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="14-cicids2017.html" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="15-report-and-defense.html" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
+  </ol>
+  <button class="theme" type="button">Switch light / dark</button>
+</aside>
+<main id="content">
+<header class="lesson-head">
+  <p class="kicker">Lesson 4 · 30 min<span class="chip">D6</span></p>
+  <h1>Preparing the data</h1>
+  <p class="outcome">After this you can explain: The problems we found in the data and how we fixed each one</p>
+</header>
+<div class="lesson-grid">
+  <article class="prose">
+
+<p><strong>Goal:</strong> understand every problem we found in the data and what we did about it.
+Notebooks: <code>02_eda.ipynb</code> (finding problems) and <code>03_cleaning.ipynb</code> (fixing them). Code: <code>ml-ids/src/clean.py</code>.</p>
+<hr />
+<h2 id="41-eda-look-before-you-build">4.1 EDA: look before you build</h2>
+<p><strong>EDA (exploratory data analysis)</strong> means studying the data with counts and charts <em>before</em> training
+anything. Most surprises in ML projects come from the data, not the model. Here's what ours showed.</p>
+<h2 id="42-the-problems-we-found">4.2 The problems we found</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>What it means</th>
+<th>What we did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>The <code>id</code> column</strong></td>
+<td>Just the row number. But the file is sorted by class, so the row number <em>reveals the answer</em></td>
+<td>Dropped it. A model using it would "cheat"</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>38.6% exact duplicate rows</strong> in train (Generic: 89.5% copies)</td>
+<td>The same flow repeated many times</td>
+<td>Made <strong>two</strong> training sets (with and without duplicates) and tested both (Lesson 7)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>17.4% "impossible" rows</strong></td>
+<td>Identical features but <em>different</em> labels, e.g. the same numbers labeled both Fuzzers and Normal</td>
+<td>Nothing can fix this. It means some errors are unavoidable for <strong>any</strong> model</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong><code>service</code> uses "-"</strong></td>
+<td>Means "no service"</td>
+<td>Renamed to <code>none</code> so it's readable</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong><code>is_ftp_login</code> contains 2 and 4</strong></td>
+<td>It should be 0 or 1 (yes/no)</td>
+<td>Anything above 0 becomes 1</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Rare and test-only categories</strong></td>
+<td><code>proto</code> had 133 different values, many appearing only a few times; some <code>state</code> values appear only in test</td>
+<td>Values seen fewer than 100 times in train become <code>other</code> (133 → 103 proto values)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong><code>sttl</code> looks like a shortcut</strong></td>
+<td>TTL values 254/62 almost always mean "attack" in this lab</td>
+<td>Kept it, but <strong>tested</strong> whether the model depends on it (Lesson 7)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>12 pairs of columns are &gt;0.95 correlated</strong></td>
+<td>Almost copies of each other, e.g. packets and bytes</td>
+<td>Kept for now. Handled in feature selection later (D8)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>10.4% of test rows (8,560) also appear in train</strong></td>
+<td>Some exam questions are in the textbook</td>
+<td>Can't change the official split. We report it honestly</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Missing values, infinities</td>
+<td>None found</td>
+<td>Nothing needed</td>
+</tr>
+</tbody>
+</table>
+<p>Charts: <code>figures/02_duplicates_per_class.png</code> (problem 2), <code>figures/03_sttl_shortcut.png</code> (problem 7) and <code>figures/04_skew_sbytes.png</code> (very uneven sizes).</p>
+<figure class="chart"><a class="zoom" href="figures/02_duplicates_per_class.png"><img alt="Chart 02: duplicates per class" loading="lazy" src="figures/02_duplicates_per_class.png" /></a><figcaption>Chart 02: duplicates per class · click to enlarge</figcaption></figure><figure class="chart"><a class="zoom" href="figures/03_sttl_shortcut.png"><img alt="Chart 03: sttl shortcut" loading="lazy" src="figures/03_sttl_shortcut.png" /></a><figcaption>Chart 03: sttl shortcut · click to enlarge</figcaption></figure><figure class="chart"><a class="zoom" href="figures/04_skew_sbytes.png"><img alt="Chart 04: skew sbytes" loading="lazy" src="figures/04_skew_sbytes.png" /></a><figcaption>Chart 04: skew sbytes · click to enlarge</figcaption></figure><h2 id="43-the-golden-rule-learn-from-train-only-decision-d6">4.3 The golden rule: learn from train only (Decision D6)</h2>
+<p>Some cleaning steps <strong>learn something</strong> from the data. Example: problem 6 learns "which <code>proto</code> values are
+common". If we learned that from train <em>and</em> test together, the test set would have influenced our model.
+That's leakage, even if it's small.</p>
+<p>So the rule:</p>
+<blockquote>
+<p><strong>Anything learned from data is learned from the training set only, then applied to the test set.</strong></p>
+</blockquote>
+<p>Rules that don't learn anything (like renaming "-" to "none") can safely be applied to both.</p>
+<p><strong>D6, our choice:</strong> keep the official split, fit every learned step on train only, and use the test set
+once at the end. Why it matters: research shows that randomly re-splitting this kind of data instead of
+using a proper split inflates scores from roughly 85–93% to 97–99%. Those inflated numbers are fake.</p>
+<h2 id="44-turning-everything-into-numbers">4.4 Turning everything into numbers</h2>
+<p>Models do maths, so text like <code>tcp</code> must become numbers. There are two ways:</p>
+<ul>
+<li><strong>Ordinal encoding:</strong> <code>tcp</code> → 0, <code>udp</code> → 1, … Fine for trees, which only ask "is it ≤ 0.5?".</li>
+<li><strong>One-hot encoding:</strong> a new yes/no column for each value (<code>proto_tcp</code>, <code>proto_udp</code>, …). Needed for
+  Logistic Regression, otherwise it would think <code>udp</code> is "bigger than" <code>tcp</code>.</li>
+</ul>
+<p><strong>Scaling.</strong> <code>sbytes</code> can be in the millions and <code>dur</code> is around 0.1. Logistic Regression multiplies
+each feature by a weight, so big columns would drown small ones. We apply <code>log</code> (to squash huge values) and
+then rescale everything to a similar range. Trees don't need this.</p>
+<p>In the code, these steps live <strong>inside the model's Pipeline</strong> (<code>src/models.py</code>), so they're automatically
+learned from training data only. The golden rule is built into the code.</p>
+<h2 id="45-why-duplicates-are-a-decision-not-an-obvious-fix">4.5 Why duplicates are a decision, not an obvious fix</h2>
+<p>Removing duplicates sounds obviously right, but:
+- <strong>For removing:</strong> copies make the model over-focus on repeated flows, especially Generic.
+- <strong>Against removing:</strong> the test set has duplicates too, and published papers train on all rows. Removing
+  them makes our numbers harder to compare.</p>
+<p>So we tested both instead of guessing. Result in Lesson 7: it makes almost no difference.</p>
+<hr />
+<h2 class="section-check" id="check-yourself">Check yourself</h2>
+<ol class="check-list">
+<li>Why is keeping the <code>id</code> column cheating?</li>
+<li>17.4% of rows are "impossible". What does that tell us about the best possible score?</li>
+<li>Why must the "rare category" step be learned on train only?</li>
+<li>Why does Logistic Regression need scaling but a Decision Tree doesn't?</li>
+</ol>
+<hr />
+<h2 class="section-qa" id="questions-answers">Questions &amp; answers</h2>
+<blockquote>
+<p>Add questions at the bottom. Format: <strong>Q (date, name):</strong> ... then <strong>A:</strong> ...</p>
+</blockquote>
+<p class="qa-q"><strong>Q (2026-11-27, Claude, an expected question):</strong> If 10.4% of the test rows are in the training set, aren't
+our scores inflated?</p>
+<p class="qa-a"><strong>A:</strong> A little, for every paper that uses this split, not just us. We can't change the official split
+without losing comparability. What we <em>can</em> do is say it openly, and later report the score on only the
+test rows that are <em>not</em> in train, to show how much difference it makes.</p>
+<button class="mark-read" type="button" data-page="04-preparing-the-data.html">Mark this lesson as read</button>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="03-the-dataset.html"><small>Previous</small>Our dataset: UNSW-NB15</a><a class="next" href="05-the-models.html"><small>Next</small>The models</a></nav>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#41-eda-look-before-you-build">4.1 EDA: look before you build</a></li><li><a href="#42-the-problems-we-found">4.2 The problems we found</a></li><li><a href="#43-the-golden-rule-learn-from-train-only-decision-d6">4.3 The golden rule: learn from train only (Decision D6)</a></li><li><a href="#44-turning-everything-into-numbers">4.4 Turning everything into numbers</a></li><li><a href="#45-why-duplicates-are-a-decision-not-an-obvious-fix">4.5 Why duplicates are a decision, not an obvious fix</a></li><li><a href="#check-yourself">Check yourself</a></li><li><a href="#questions-answers">Questions &amp; answers</a></li></ol></nav>
+</div>
+</main>
+<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>

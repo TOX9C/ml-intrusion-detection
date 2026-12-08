@@ -1,0 +1,9 @@
+model,weighting,cv_macro_f1,cv_spread,test_accuracy,test_macro_f1,test_weighted_f1,seconds
+forest,none,0.5691,0.0057,0.7545,0.4736,0.7788,35
+forest,balanced,0.6065,0.0143,0.6948,0.5118,0.7449,29
+forest,sqrt,0.6209,0.0199,0.7288,0.5047,0.7688,35
+forest,smote,0.5857,0.0183,0.7427,0.4963,0.7766,66
+xgboost,none,0.6097,0.0072,0.7642,0.5123,0.7821,94
+xgboost,balanced,0.623,0.0178,0.6976,0.5166,0.7487,97
+xgboost,sqrt,0.643,0.0112,0.7282,0.5249,0.7697,97
+xgboost,smote,0.6151,0.0062,0.756,0.5053,0.78,139

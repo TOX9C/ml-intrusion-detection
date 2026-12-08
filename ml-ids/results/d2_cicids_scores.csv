@@ -1,0 +1,4 @@
+model,accuracy,macro_f1,weighted_f1,seconds
+Random Forest / balanced (baseline),0.9999,0.9848,0.9999,157
+our recipe (top30 + tuned XGBoost / sqrt),0.9999,0.9962,0.9999,564
+ceiling (perfect model),1.0,1.0,1.0,0

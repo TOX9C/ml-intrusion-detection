@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The rare-class experiment (D10) · Learn ML-IDS</title>
+<meta name="description" content="How we compared 8 setups fairly with cross-validation, and why XGBoost + sqrt weights won">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the lesson</a>
+<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
+  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
+  <ol class="lessons">
+<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="04-preparing-the-data.html" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="06-measuring-a-model.html" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="07-reading-our-results.html" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="08-decisions.html" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="09-the-imbalance-experiment.html" class="current" aria-current="page" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="12-tuning.html" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="13-final-evaluation.html" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="14-cicids2017.html" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="15-report-and-defense.html" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
+  </ol>
+  <button class="theme" type="button">Switch light / dark</button>
+</aside>
+<main id="content">
+<header class="lesson-head">
+  <p class="kicker">Lesson 9 · 30 min<span class="chip">D10</span></p>
+  <h1>The rare-class experiment (D10)</h1>
+  <p class="outcome">After this you can explain: How we compared 8 setups fairly with cross-validation, and why XGBoost + sqrt weights won</p>
+</header>
+<div class="lesson-grid">
+  <article class="prose">
+
+<p><strong>Goal:</strong> understand our first real experiment: how we compared 8 setups fairly, which one won, and why.
+Notebook: <code>ml-ids/notebooks/05_imbalance_and_xgboost.ipynb</code>. Code: <code>src/d10.py</code>, <code>src/models.py</code>.
+Read Lessons 5–7 first.</p>
+<hr />
+<h2 id="91-the-question">9.1 The question</h2>
+<p>In Lesson 7, <code>class_weight="balanced"</code> made the Random Forest shout "Backdoor!" far too often
+(precision 0.05). So we asked: <strong>is there a better way to handle the rare classes?</strong></p>
+<p>We tested 4 options × 2 models = <strong>8 setups</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>In plain words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>none</strong></td>
+<td>every row counts the same</td>
+</tr>
+<tr>
+<td><strong>balanced</strong></td>
+<td>mistakes on rare classes cost much more (Worms about 300× Generic)</td>
+</tr>
+<tr>
+<td><strong>sqrt</strong></td>
+<td>halfway: the square root of the balanced costs (Worms about 17× Generic)</td>
+</tr>
+<tr>
+<td><strong>smote</strong></td>
+<td>no extra costs, but invent new rare-class rows until each class has 10,000</td>
+</tr>
+</tbody>
+</table>
+<p>Models: <strong>Random Forest</strong> and <strong>XGBoost</strong> (Lesson 5.5).</p>
+<h2 id="92-choosing-fairly-cross-validation">9.2 Choosing fairly: cross-validation</h2>
+<p><strong>The trap:</strong> try 8 setups, look at the test score, keep the best. It sounds fine, but now the test set
+has <em>helped choose</em>. It's like a student taking the real exam 8 times and keeping the best grade. The
+grade is too optimistic.</p>
+<p><strong>The fix: cross-validation (CV).</strong> Choose using only the training data:</p>
+<pre><code>training data split in 3 parts:   [ A ][ B ][ C ]
+round 1: study A+B, quiz on C
+round 2: study A+C, quiz on B
+round 3: study B+C, quiz on A
+→ average the 3 quiz scores
+</code></pre>
+<p>The setup with the best average wins. The test set is used afterwards, only to <strong>report</strong>.</p>
+<p>Two details make our folds fair:
+- <strong>Stratified:</strong> each part keeps the same share of every class, so Worms appears in all three.
+- <strong>Grouped by duplicates:</strong> identical rows always go into the same part. Otherwise a duplicated row
+  could be in the "study" part and the "quiz" part at once, which is leakage again (Lesson 4).</p>
+<blockquote>
+<p>Say it in the meeting: <em>"We selected the model with duplicate-aware, stratified 3-fold cross-validation
+on the training set. The test set was only used for reporting."</em></p>
+</blockquote>
+<h2 id="93-the-results">9.3 The results</h2>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>CV macro-F1 (chooses)</th>
+<th>Test macro-F1 (reports)</th>
+<th>Test accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>XGBoost / sqrt</strong></td>
+<td><strong>0.643</strong></td>
+<td><strong>0.525</strong></td>
+<td>0.728</td>
+</tr>
+<tr>
+<td>XGBoost / balanced</td>
+<td>0.623</td>
+<td>0.517</td>
+<td>0.698</td>
+</tr>
+<tr>
+<td>Random Forest / sqrt</td>
+<td>0.621</td>
+<td>0.505</td>
+<td>0.729</td>
+</tr>
+<tr>
+<td>XGBoost / smote</td>
+<td>0.615</td>
+<td>0.505</td>
+<td>0.756</td>
+</tr>
+<tr>
+<td>XGBoost / none</td>
+<td>0.610</td>
+<td>0.512</td>
+<td>0.764</td>
+</tr>
+<tr>
+<td>Random Forest / balanced <em>(notebook 04)</em></td>
+<td>0.607</td>
+<td>0.512</td>
+<td>0.695</td>
+</tr>
+<tr>
+<td>Random Forest / smote</td>
+<td>0.586</td>
+<td>0.496</td>
+<td>0.743</td>
+</tr>
+<tr>
+<td>Random Forest / none</td>
+<td>0.569</td>
+<td>0.474</td>
+<td>0.755</td>
+</tr>
+</tbody>
+</table>
+<p>Chart: <code>figures/08_imbalance_experiment.png</code>.</p>
+<figure class="chart"><a class="zoom" href="figures/08_imbalance_experiment.png"><img alt="Chart 08: imbalance experiment" loading="lazy" src="figures/08_imbalance_experiment.png" /></a><figcaption>Chart 08: imbalance experiment · click to enlarge</figcaption></figure><p><strong>Winner: XGBoost with sqrt weights.</strong> Test macro-F1 went from 0.512 to 0.525.</p>
+<h2 id="94-why-each-result-happened">9.4 Why each result happened</h2>
+<p><strong>Why "none" has the best accuracy but the worst macro-F1.</strong> Without weights, the model chases the most
+rows, and Normal is 45% of the test set. It gets Normal right and accuracy rises, but rare attacks get
+ignored (Random Forest Worms F1 drops to 0.25). Lesson 6 in action.</p>
+<p><strong>Why "balanced" overshoots.</strong> The costs are so lopsided that when a flow could be DoS, Analysis or Backdoor,
+the model picks the rarest and most "expensive" one, Backdoor. Many Backdoor guesses, few correct.</p>
+<p><strong>Why "sqrt" wins.</strong> Rare classes still matter more, but not so much that the model invents them. The
+flows wrongly thrown into Backdoor go back: DoS F1 0.25 → 0.35, Analysis 0.01 → 0.12.</p>
+<p><strong>Why SMOTE didn't help.</strong> It creates new rows <em>between</em> existing rare rows. Where rare classes overlap
+with other classes (they often do here), the invented rows overlap too, so they add confusion, not
+information. Published research found the same (D7).</p>
+<p><strong>Why XGBoost beats Random Forest.</strong> A forest's trees are independent. XGBoost's trees each fix the
+previous mistakes, and the mistakes are often the rare and hard rows. Even with no weights, XGBoost (0.512)
+equals the forest <em>with</em> weights.</p>
+<p><strong>Why the CV scores are about 0.1 higher than the test scores.</strong> The test set was sampled differently from
+training (Normal 32% vs 45%). Quizzing on training-like data always looks better. The <em>ranking</em> is what CV
+is for. The <em>reported number</em> comes from the test set.</p>
+<p><strong>Why we didn't switch when the test set disagreed.</strong> For Random Forest, CV preferred sqrt but the test set
+preferred balanced by 0.007. That gap is a few flows (Worms has only 44 test rows). We fixed the rule (CV
+chooses) <em>before</em> running. Changing it after seeing the test score would be choosing by test.</p>
+<h2 id="95-what-no-setup-could-fix">9.5 What no setup could fix</h2>
+<p>Backdoor precision stayed <strong>≤ 0.06 in all 8 setups</strong>. DoS, Analysis and Backdoor flows are often
+<strong>identical</strong> in their features. No model can separate identical rows. Weighting only decides which class
+gets the blame. That's a limit of the dataset, and saying so is a strength, not a weakness.</p>
+<hr />
+<h2 class="section-check" id="check-yourself">Check yourself</h2>
+<ol class="check-list">
+<li>Why can't we pick the best setup by its test score?</li>
+<li>What does "grouped" mean in our cross-validation, and what would go wrong without it?</li>
+<li>Why does "none" give the highest accuracy?</li>
+<li>Why did sqrt improve DoS and Analysis but lower Backdoor?</li>
+<li>What's the one thing no setup could fix, and why?</li>
+</ol>
+<hr />
+<h2 class="section-qa" id="questions-answers">Questions &amp; answers</h2>
+<blockquote>
+<p>Add questions at the bottom. Format: <strong>Q (date, name):</strong> ... then <strong>A:</strong> ...</p>
+</blockquote>
+<p class="qa-q"><strong>Q (2026-12-03, Claude, an expected question):</strong> 0.512 → 0.525 is a tiny improvement. Was the experiment
+worth it?</p>
+<p class="qa-a"><strong>A:</strong> Yes, for three reasons. (1) DoS and Analysis, two real attack types, went from barely detected to
+clearly better. (2) We now <em>chose</em> the model with a fair method instead of a default, which is what the
+supervisor will ask about. (3) We found the limit (the DoS/Analysis/Backdoor block), so we know where <em>not</em>
+to spend more time. A small, honest gain beats a big, unexplained one.</p>
+<button class="mark-read" type="button" data-page="09-the-imbalance-experiment.html">Mark this lesson as read</button>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="08-decisions.html"><small>Previous</small>All decisions, one card each</a><a class="next" href="10-ceiling-and-features.html"><small>Next</small>The ceiling and feature selection</a></nav>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#91-the-question">9.1 The question</a></li><li><a href="#92-choosing-fairly-cross-validation">9.2 Choosing fairly: cross-validation</a></li><li><a href="#93-the-results">9.3 The results</a></li><li><a href="#94-why-each-result-happened">9.4 Why each result happened</a></li><li><a href="#95-what-no-setup-could-fix">9.5 What no setup could fix</a></li><li><a href="#check-yourself">Check yourself</a></li><li><a href="#questions-answers">Questions &amp; answers</a></li></ol></nav>
+</div>
+</main>
+<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>

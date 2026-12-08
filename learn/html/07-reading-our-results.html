@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading our results · Learn ML-IDS</title>
+<meta name="description" content="Why each score is high or low">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the lesson</a>
+<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
+  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
+  <ol class="lessons">
+<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="04-preparing-the-data.html" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="06-measuring-a-model.html" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="07-reading-our-results.html" class="current" aria-current="page" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="08-decisions.html" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="12-tuning.html" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="13-final-evaluation.html" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="14-cicids2017.html" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="15-report-and-defense.html" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
+  </ol>
+  <button class="theme" type="button">Switch light / dark</button>
+</aside>
+<main id="content">
+<header class="lesson-head">
+  <p class="kicker">Lesson 7 · 30 min</p>
+  <h1>Reading our results</h1>
+  <p class="outcome">After this you can explain: Why each score is high or low</p>
+</header>
+<div class="lesson-grid">
+  <article class="prose">
+
+<p><strong>Goal:</strong> be able to explain <em>why</em> every score is what it is. This is what the supervisor will dig into.
+Notebook: <code>04_baselines.ipynb</code>. Results: <code>ml-ids/results/baselines.csv</code>, <code>baselines_per_class_f1.csv</code>.</p>
+<hr />
+<h2 id="71-the-main-table-official-test-set-trained-on-all-rows">7.1 The main table (official test set, trained on all rows)</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Binary accuracy</th>
+<th>Binary macro-F1</th>
+<th>Multi-class accuracy</th>
+<th>Multi-class macro-F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logistic Regression</td>
+<td>0.867</td>
+<td>0.863</td>
+<td>0.620</td>
+<td>0.356</td>
+</tr>
+<tr>
+<td>Decision Tree</td>
+<td>0.862</td>
+<td>0.856</td>
+<td><strong>0.724</strong></td>
+<td>0.489</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td><strong>0.892</strong></td>
+<td><strong>0.889</strong></td>
+<td>0.695</td>
+<td><strong>0.512</strong></td>
+</tr>
+<tr>
+<td><em>"Always Normal" (no model)</em></td>
+<td><em>0.449</em></td>
+<td>—</td>
+<td><em>0.449</em></td>
+<td><em>0.062</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="72-why-binary-089-is-so-much-higher-than-multi-class-051">7.2 Why binary (0.89) is so much higher than multi-class (0.51)</h2>
+<p>Binary asks "is something wrong?". Multi-class asks "<em>what exactly</em> is wrong?". Many attack families
+produce nearly identical flows (Lesson 1: they're often stages of the same attack). So the model often
+<strong>notices the attack but names the wrong family</strong>. A DoS flow called "Backdoor" is a <em>wrong</em> answer in
+multi-class but a <em>right</em> one in binary, because both are attacks.</p>
+<h2 id="73-why-the-decision-tree-has-higher-accuracy-but-lower-macro-f1">7.3 Why the Decision Tree has higher accuracy but lower macro-F1</h2>
+<p>This is the best example of Lesson 6 in our own results.</p>
+<ul>
+<li>The tree is better on <strong>Normal</strong> (F1 0.83 vs 0.77). Normal is <strong>45% of the test set</strong>, so doing it well
+  pushes accuracy up a lot.</li>
+<li>The forest is better on the <strong>rare classes</strong> (Worms 0.68 vs 0.50, Exploits 0.70 vs 0.66, and others).
+  Rare classes hardly change accuracy, but they count fully in macro-F1.</li>
+</ul>
+<p>If we picked models by accuracy, we'd choose the tree and get worse attack detection. That's the reason for D5.</p>
+<p>Chart: <code>figures/05_accuracy_vs_macro_f1.png</code>.</p>
+<figure class="chart"><a class="zoom" href="figures/05_accuracy_vs_macro_f1.png"><img alt="Chart 05: accuracy vs macro f1" loading="lazy" src="figures/05_accuracy_vs_macro_f1.png" /></a><figcaption>Chart 05: accuracy vs macro f1 · click to enlarge</figcaption></figure><h2 id="74-why-logistic-regression-is-last">7.4 Why Logistic Regression is last</h2>
+<p>It can only draw straight boundaries (Lesson 5). It does fine on binary (0.86), where a roughly straight
+"attack vs normal" split exists, but collapses on multi-class (0.36), where telling families apart needs
+combinations of features. The jump to the trees is our evidence that the problem is non-linear.</p>
+<h2 id="75-per-class-whos-easy-whos-hard-random-forest">7.5 Per class: who's easy, who's hard (Random Forest)</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>F1</th>
+<th>Test rows</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generic</td>
+<td>0.98</td>
+<td>18,871</td>
+<td>Very distinctive flows (mostly DNS-based, same pattern repeated)</td>
+</tr>
+<tr>
+<td>Reconnaissance</td>
+<td>0.85</td>
+<td>3,496</td>
+<td>Scans have a clear shape: many small flows</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>0.77</td>
+<td>37,000</td>
+<td>Good precision (0.99), but 37% of normal flows get flagged as attacks, mostly as Fuzzers</td>
+</tr>
+<tr>
+<td>Exploits</td>
+<td>0.70</td>
+<td>11,132</td>
+<td>Large class with fairly clear patterns, but overlaps with Backdoor and DoS</td>
+</tr>
+<tr>
+<td>Worms</td>
+<td>0.68</td>
+<td>44</td>
+<td>Surprisingly OK for only 130 training rows; the test score is shaky with 44 rows</td>
+</tr>
+<tr>
+<td>Shellcode</td>
+<td>0.40</td>
+<td>378</td>
+<td>Catches most (recall 0.84), but many other flows get called Shellcode</td>
+</tr>
+<tr>
+<td>Fuzzers</td>
+<td>0.37</td>
+<td>6,062</td>
+<td>Looks like normal traffic; in training it shares 228 groups of identical rows with Normal</td>
+</tr>
+<tr>
+<td>DoS</td>
+<td>0.25</td>
+<td>4,089</td>
+<td>58% are called Backdoor</td>
+</tr>
+<tr>
+<td>Backdoor</td>
+<td>0.09</td>
+<td>583</td>
+<td>The model calls far too many things Backdoor (precision 0.05)</td>
+</tr>
+<tr>
+<td>Analysis</td>
+<td>0.01</td>
+<td>677</td>
+<td>59% are called Backdoor. Almost never correct</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The Backdoor story, in one paragraph</strong> (practise saying it): DoS, Analysis and Backdoor flows often have
+<em>identical</em> features in this dataset. When the features are identical, the model has to pick one label.
+Because of <code>class_weight="balanced"</code>, mistakes on rare classes cost more, and Backdoor is the rarest of
+the three. So it picks Backdoor. That gives Backdoor high recall but terrible precision, and destroys DoS and
+Analysis. This is a <strong>consequence of our imbalance setting</strong>, which is why the next experiment (D10) tests
+other settings.</p>
+<p><strong>The Normal → Fuzzers story:</strong> in a real company, those would be <strong>false alarms</strong>. Fuzzers send odd but
+harmless-looking traffic. In the <em>training</em> set some Fuzzers flows are identical to Normal ones (finding 3 in
+Lesson 4).</p>
+<blockquote>
+<p><strong>Correction (2026-12-03, notebook 06):</strong> we first wrote that some of this error can't be avoided. We then
+measured it: in the <em>test</em> set only 5 normal rows are identical to rows of another class. So the
+Normal → Fuzzers false alarms are <strong>learnable</strong>. A better model could reduce them. See Lesson 10.</p>
+</blockquote>
+<p>Chart: <code>figures/06_per_class_f1_random_forest.png</code>.</p>
+<figure class="chart"><a class="zoom" href="figures/06_per_class_f1_random_forest.png"><img alt="Chart 06: per class f1 random forest" loading="lazy" src="figures/06_per_class_f1_random_forest.png" /></a><figcaption>Chart 06: per class f1 random forest · click to enlarge</figcaption></figure><h2 id="76-two-experiments-that-answer-are-you-sure">7.6 Two experiments that answer "are you sure?"</h2>
+<p><strong>1. Do the duplicates matter?</strong> We trained on both training sets:</p>
+<table>
+<thead>
+<tr>
+<th>Random Forest, multi-class</th>
+<th>Macro-F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All rows</td>
+<td>0.512</td>
+</tr>
+<tr>
+<td>Duplicates removed</td>
+<td>0.511</td>
+</tr>
+</tbody>
+</table>
+<p>No real difference. <strong>Decision:</strong> train on all rows, as published papers do, so our numbers stay comparable.</p>
+<p><strong>2. Is the model cheating with TTL?</strong> We removed the TTL features (<code>sttl</code>, <code>dttl</code> and related) and
+retrained:</p>
+<table>
+<thead>
+<tr>
+<th>Random Forest</th>
+<th>With TTL</th>
+<th>Without TTL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binary macro-F1</td>
+<td>0.889</td>
+<td>0.887</td>
+</tr>
+<tr>
+<td>Multi-class macro-F1</td>
+<td>0.512</td>
+<td>0.499</td>
+</tr>
+</tbody>
+</table>
+<p>A small drop only. The model <strong>doesn't depend</strong> on the lab giveaway. Saying "we suspected a shortcut and
+<strong>tested</strong> it" is a strong point in a meeting.</p>
+<h2 id="77-is-051-good">7.7 Is 0.51 good?</h2>
+<p>Compared with others on the <strong>same official split</strong>: a 2026 master's thesis reports multi-class macro-F1
+<strong>0.448</strong>. Many papers report 95–99% <em>accuracy</em>, but usually with random re-splits (inflated, Lesson 4) or
+accuracy only (misleading, Lesson 6). Our number is lower-looking and <strong>honest</strong>. That's our contribution
+story.</p>
+<h2 id="78-what-this-suggested-for-the-next-steps">7.8 What this suggested for the next steps</h2>
+<blockquote>
+<p><strong>Update 2026-12-03:</strong> Steps 1 and 2 are done. See Lesson 9: XGBoost with square-root weights
+won (0.525), and the Backdoor over-guessing mostly went away.</p>
+</blockquote>
+<ol>
+<li><strong>Class imbalance settings (D10):</strong> the Backdoor effect suggests weighting is too strong. Test no
+   weights, SMOTE, and partial weights.</li>
+<li><strong>XGBoost:</strong> usually stronger than Random Forest on table data.</li>
+<li><strong>Feature selection (D8):</strong> fewer features, same score, easier explanation.</li>
+<li><strong>Maybe merge DoS + Analysis + Backdoor</strong> into one class as an extra experiment, since the data can't
+   tell them apart. This would be reported <em>alongside</em> the 10-class result, never instead of it.</li>
+</ol>
+<hr />
+<h2 class="section-check" id="check-yourself">Check yourself</h2>
+<ol class="check-list">
+<li>Why does the Decision Tree win on accuracy but lose on macro-F1?</li>
+<li>Tell the Backdoor story in 3 sentences.</li>
+<li>What did the TTL experiment prove?</li>
+<li>Why might our 0.51 be <em>more</em> trustworthy than a paper's 99% accuracy?</li>
+</ol>
+<hr />
+<h2 class="section-qa" id="questions-answers">Questions &amp; answers</h2>
+<blockquote>
+<p>Add questions at the bottom. Format: <strong>Q (date, name):</strong> ... then <strong>A:</strong> ...</p>
+</blockquote>
+<p class="qa-q"><strong>Q (2026-11-27, Claude, an expected question):</strong> Normal precision is 0.99 but recall is 0.63. What does
+that mean in plain words?</p>
+<p class="qa-a"><strong>A:</strong> When the model says "this is normal", it's almost always right (0.99). But it only says "normal"
+for 63% of the truly normal flows. The other 37% get flagged as some attack. So the system is cautious: it
+rarely lets an attack through labeled as normal, but it raises a lot of false alarms.</p>
+<button class="mark-read" type="button" data-page="07-reading-our-results.html">Mark this lesson as read</button>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="06-measuring-a-model.html"><small>Previous</small>Measuring a model</a><a class="next" href="08-decisions.html"><small>Next</small>All decisions, one card each</a></nav>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#71-the-main-table-official-test-set-trained-on-all-rows">7.1 The main table (official test set, trained on all rows)</a></li><li><a href="#72-why-binary-089-is-so-much-higher-than-multi-class-051">7.2 Why binary (0.89) is so much higher than multi-class (0.51)</a></li><li><a href="#73-why-the-decision-tree-has-higher-accuracy-but-lower-macro-f1">7.3 Why the Decision Tree has higher accuracy but lower macro-F1</a></li><li><a href="#74-why-logistic-regression-is-last">7.4 Why Logistic Regression is last</a></li><li><a href="#75-per-class-whos-easy-whos-hard-random-forest">7.5 Per class: who's easy, who's hard (Random Forest)</a></li><li><a href="#76-two-experiments-that-answer-are-you-sure">7.6 Two experiments that answer "are you sure?"</a></li><li><a href="#77-is-051-good">7.7 Is 0.51 good?</a></li><li><a href="#78-what-this-suggested-for-the-next-steps">7.8 What this suggested for the next steps</a></li><li><a href="#check-yourself">Check yourself</a></li><li><a href="#questions-answers">Questions &amp; answers</a></li></ol></nav>
+</div>
+</main>
+<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>

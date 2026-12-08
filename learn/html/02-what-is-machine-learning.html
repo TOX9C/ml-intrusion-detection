@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What machine learning is · Learn ML-IDS</title>
+<meta name="description" content="Features, labels, training, testing, and why the test set is sacred">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the lesson</a>
+<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
+  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
+  <ol class="lessons">
+<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="02-what-is-machine-learning.html" class="current" aria-current="page" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="04-preparing-the-data.html" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="06-measuring-a-model.html" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="07-reading-our-results.html" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="08-decisions.html" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="12-tuning.html" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="13-final-evaluation.html" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="14-cicids2017.html" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="15-report-and-defense.html" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
+  </ol>
+  <button class="theme" type="button">Switch light / dark</button>
+</aside>
+<main id="content">
+<header class="lesson-head">
+  <p class="kicker">Lesson 2 · 25 min<span class="chip">D3</span></p>
+  <h1>What machine learning is</h1>
+  <p class="outcome">After this you can explain: Features, labels, training, testing, and why the test set is sacred</p>
+</header>
+<div class="lesson-grid">
+  <article class="prose">
+
+<p><strong>Goal:</strong> understand what "training a model" means, with no maths.</p>
+<hr />
+<h2 id="21-the-idea-in-one-example">2.1 The idea in one example</h2>
+<p>Imagine teaching a child to tell apples from oranges. You don't write rules like "if the colour code is</p>
+<h1 id="ff0000-then-apple-you-show-them-many-examples-with-the-answer-and-they-figure-out-the-pattern">FF0000 then apple". You <strong>show them many examples with the answer</strong>, and they figure out the pattern</h1>
+<p>themselves.</p>
+<p>Machine learning is the same:</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>In our project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Example (row)</strong></td>
+<td>One thing we know about</td>
+<td>One network flow</td>
+</tr>
+<tr>
+<td><strong>Features</strong></td>
+<td>The measurements of that thing</td>
+<td><code>dur</code>, <code>sbytes</code>, <code>proto</code> ... (42 columns)</td>
+</tr>
+<tr>
+<td><strong>Label</strong></td>
+<td>The correct answer</td>
+<td><code>Normal</code>, <code>DoS</code>, <code>Exploits</code> ...</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>The thing that learns the pattern</td>
+<td>Random Forest, for example</td>
+</tr>
+<tr>
+<td><strong>Training</strong></td>
+<td>Showing the model examples <em>with</em> answers</td>
+<td><code>.fit(train)</code> in the code</td>
+</tr>
+<tr>
+<td><strong>Prediction</strong></td>
+<td>The model guessing the answer for a new example</td>
+<td><code>.predict(test)</code> in the code</td>
+</tr>
+</tbody>
+</table>
+<p>Because every training example comes with the correct answer, this is called <strong>supervised learning</strong>.
+The labels "supervise" the learning.</p>
+<h2 id="22-classification-picking-a-box">2.2 Classification: picking a box</h2>
+<p>When the answer is one of a fixed set of categories, the task is called <strong>classification</strong>. We do it two
+ways:</p>
+<ul>
+<li><strong>Binary:</strong> 2 boxes. <em>Normal</em> or <em>Attack</em>. Like a smoke detector: is something wrong, yes or no?</li>
+<li><strong>Multi-class:</strong> 10 boxes. <em>Normal</em> plus the 9 attack families. Like a doctor: <em>which</em> illness is it?</li>
+</ul>
+<p>Multi-class is much harder. It's easy to notice "something is off" and hard to name exactly what it is.
+That's why our binary scores (around 0.89) are much higher than our multi-class scores (around 0.51).</p>
+<h2 id="23-the-most-important-rule-training-data-vs-test-data">2.3 The most important rule: training data vs test data</h2>
+<p>If you give students the exam questions to study from, a perfect exam score proves nothing. They
+memorized; they didn't learn.</p>
+<p>So we split the data in two:</p>
+<ul>
+<li><strong>Training set (175,341 flows):</strong> the model studies these, with answers.</li>
+<li><strong>Test set (82,332 flows):</strong> a <strong>sealed exam</strong>. The model never sees it while learning. We use it once,
+  at the end, to measure how good the model really is.</li>
+</ul>
+<blockquote>
+<p><strong>Data leakage</strong> means any information from the test set sneaking into training. It makes scores look
+great and means nothing. It is the number one way student projects lose marks. Lesson 4 shows the
+sneaky ways it happens.</p>
+</blockquote>
+<h2 id="24-overfitting-memorizing-instead-of-learning">2.4 Overfitting: memorizing instead of learning</h2>
+<p>A model can do <em>perfectly</em> on the training data and badly on new data. That's like a student who
+memorized the practice questions word for word but can't answer a reworded one. It's called
+<strong>overfitting</strong>.</p>
+<p>The opposite is <strong>generalizing</strong>: learning the real pattern, so it works on flows it has never seen. The
+test score tells us how well the model generalizes.</p>
+<h2 id="25-what-our-model-can-and-cant-do-decision-d3">2.5 What our model can and can't do (Decision D3)</h2>
+<p>There are two kinds of ML-based detection:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Misuse detection (ours)</strong></th>
+<th><strong>Anomaly detection</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learns from</td>
+<td>Examples of normal traffic <em>and</em> each attack</td>
+<td>Normal traffic only</td>
+</tr>
+<tr>
+<td>Good at</td>
+<td>Recognizing known attack types and naming them</td>
+<td>Spotting brand-new attacks (zero-days)</td>
+</tr>
+<tr>
+<td>Bad at</td>
+<td>Attacks it never saw in training</td>
+<td>Saying <em>which</em> attack; many false alarms</td>
+</tr>
+</tbody>
+</table>
+<p><strong>D3, our choice:</strong> supervised multi-class (plus binary as the easier version), because the project
+description asks us to "distinguish normal traffic from different categories of attacks". Anomaly
+detection is a good <strong>future work</strong> item, and mentioning it ourselves shows we know the limits.</p>
+<hr />
+<h2 class="section-check" id="check-yourself">Check yourself</h2>
+<ol class="check-list">
+<li>What are the features and what is the label in our project?</li>
+<li>Why can't we test the model on the data it trained on?</li>
+<li>A model scores 100% on training data and 60% on test data. What happened?</li>
+<li>Why is multi-class harder than binary?</li>
+</ol>
+<hr />
+<h2 class="section-qa" id="questions-answers">Questions &amp; answers</h2>
+<blockquote>
+<p>Add questions at the bottom. Format: <strong>Q (date, name):</strong> ... then <strong>A:</strong> ...</p>
+</blockquote>
+<p class="qa-q"><strong>Q (2026-11-27, Claude, an expected question):</strong> Why don't we just write rules ourselves instead of
+training a model?</p>
+<p class="qa-a"><strong>A:</strong> With 42 features and 10 classes, the patterns are combinations like "short duration AND few bytes
+AND service is dns AND many similar flows in the last minute". There are far too many for a human to find
+and write down. Also, rules break when attackers change one detail. A model finds the combinations
+automatically, and we can measure exactly how well it works.</p>
+<button class="mark-read" type="button" data-page="02-what-is-machine-learning.html">Mark this lesson as read</button>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="01-networks-and-attacks.html"><small>Previous</small>Networks and attacks</a><a class="next" href="03-the-dataset.html"><small>Next</small>Our dataset: UNSW-NB15</a></nav>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#21-the-idea-in-one-example">2.1 The idea in one example</a></li><li><a href="#ff0000-then-apple-you-show-them-many-examples-with-the-answer-and-they-figure-out-the-pattern">FF0000 then apple". You show them many examples with the answer, and they figure out the pattern</a></li></ol></nav>
+</div>
+</main>
+<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>

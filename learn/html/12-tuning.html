@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuning the model&#x27;s settings · Learn ML-IDS</title>
+<meta name="description" content="Hyper-parameters, random search, and why tuning barely helped">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the lesson</a>
+<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
+  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
+  <ol class="lessons">
+<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="04-preparing-the-data.html" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="06-measuring-a-model.html" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="07-reading-our-results.html" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="08-decisions.html" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="12-tuning.html" class="current" aria-current="page" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="13-final-evaluation.html" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="14-cicids2017.html" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="15-report-and-defense.html" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
+  </ol>
+  <button class="theme" type="button">Switch light / dark</button>
+</aside>
+<main id="content">
+<header class="lesson-head">
+  <p class="kicker">Lesson 12 · 25 min<span class="chip">D11</span></p>
+  <h1>Tuning the model&#x27;s settings</h1>
+  <p class="outcome">After this you can explain: Hyper-parameters, random search, and why tuning barely helped</p>
+</header>
+<div class="lesson-grid">
+  <article class="prose">
+
+<p><strong>Goal:</strong> understand what "tuning" is, how we did it fairly, and why it barely helped. That's a useful
+result too.
+Notebook: <code>ml-ids/notebooks/07_tuning.ipynb</code>. Code: <code>src/tuning.py</code>. Read Lessons 9 and 10 first.</p>
+<hr />
+<h2 id="121-parameters-vs-hyper-parameters">12.1 Parameters vs hyper-parameters</h2>
+<ul>
+<li><strong>Parameters</strong> are what the model <em>learns</em> from data: the questions inside each tree, like
+  "is <code>sbytes</code> &gt; 500?".</li>
+<li><strong>Hyper-parameters</strong> are choices <em>we</em> make <em>before</em> training: how many trees, how deep they can go, how
+  fast they learn.</li>
+</ul>
+<p><strong>Tuning</strong> means trying different hyper-parameters and keeping the best ones.</p>
+<h2 id="122-xgboosts-main-knobs">12.2 XGBoost's main knobs</h2>
+<table>
+<thead>
+<tr>
+<th>Knob</th>
+<th>Plain English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n_estimators</code></td>
+<td>how many trees are built one after another</td>
+</tr>
+<tr>
+<td><code>max_depth</code></td>
+<td>how many yes/no questions one tree may ask in a row (deeper = more detailed, more risk of memorizing)</td>
+</tr>
+<tr>
+<td><code>learning_rate</code></td>
+<td>how big a correction each new tree makes (small = careful, needs more trees)</td>
+</tr>
+<tr>
+<td><code>min_child_weight</code></td>
+<td>how much evidence a tree needs before it splits (stops it chasing single odd rows)</td>
+</tr>
+<tr>
+<td><code>subsample</code> / <code>colsample_bytree</code></td>
+<td>each tree sees only part of the rows / features, which adds variety, like a Random Forest</td>
+</tr>
+</tbody>
+</table>
+<h2 id="123-random-search-not-trying-everything">12.3 Random search: not trying everything</h2>
+<p>All combinations of our options would be <strong>1,620</strong> settings × 3 folds, which is days of computing. Instead we
+tried <strong>15 random combinations plus the default</strong>. That's called <strong>random search</strong>. It works well because
+only one or two knobs usually matter, and random picks cover their values quickly.</p>
+<p>Same fair method as Lessons 9 and 10: <strong>cross-validation picks the winner, and the test set only reports</strong>. We
+used the test set for exactly two models, the default and the winner.</p>
+<h2 id="124-the-result">12.4 The result</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Default</th>
+<th>Best by CV (#15)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings</td>
+<td>300 trees, depth 8, rate 0.1</td>
+<td>600 trees, depth 6, rate 0.03, min_child_weight 3</td>
+</tr>
+<tr>
+<td>CV macro-F1</td>
+<td>0.628</td>
+<td><strong>0.640</strong></td>
+</tr>
+<tr>
+<td><strong>Test macro-F1</strong></td>
+<td><strong>0.535</strong></td>
+<td>0.531</td>
+</tr>
+</tbody>
+</table>
+<p>Chart: <code>figures/14_tuning.png</code>.</p>
+<figure class="chart"><a class="zoom" href="figures/14_tuning.png"><img alt="Chart 14: tuning" loading="lazy" src="figures/14_tuning.png" /></a><figcaption>Chart 14: tuning · click to enlarge</figcaption></figure><p><strong>Tuning won on cross-validation (+0.012) and lost slightly on the test set (−0.004).</strong></p>
+<h2 id="125-why-each-result-happened">12.5 Why each result happened</h2>
+<p><strong>Why the top settings tie.</strong> The best 4 settings are within 0.0025 of each other and look quite different
+(depth 6 or 12, 300 or 600 trees). Many roads lead to the same place, so the model is near what this data
+allows.</p>
+<p><strong>Why the gain disappeared on the test set.</strong> +0.012 is about the size of the normal wobble between folds
+(0.015). The test set is also sampled differently from training (Normal 32% vs 45%), which shifts every
+score by about 0.1. A small CV gain can easily vanish under that shift.</p>
+<p><strong>Why we still use the tuned settings.</strong> The rule, fixed in advance, says CV picks. Going back to the default
+<em>because the test set liked it</em> would be choosing by test. It would also make our reported number look 0.004
+better, unfairly. We report the less flattering <strong>0.531</strong>.</p>
+<p><strong>Which knob mattered.</strong> <code>min_child_weight = 3</code> (a bit of evidence before splitting) was best. A learning rate
+of 0.2 was worst (too big a correction). Everything else moved the score by about 0.01.</p>
+<h2 id="126-the-big-lesson">12.6 The big lesson</h2>
+<table>
+<thead>
+<tr>
+<th>What we changed</th>
+<th>How much macro-F1 moved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How we handled rare classes (Lesson 9)</td>
+<td>up to <strong>0.07</strong></td>
+</tr>
+<tr>
+<td>Which features / TTL (Lesson 10)</td>
+<td>about <strong>0.03</strong></td>
+</tr>
+<tr>
+<td>XGBoost's knobs (this lesson)</td>
+<td>about <strong>0.01</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>On this problem, how you treat the data matters more than fine-tuning the model.</strong> That's a mature
+conclusion, and examiners like hearing it backed by numbers.</p>
+<blockquote>
+<p>Say it in the meeting: <em>"We tuned 16 settings with cross-validation. The best gained 0.012 on CV but
+nothing on the test set, so the defaults were already near the limit. Data decisions mattered 3–7 times more
+than tuning."</em></p>
+</blockquote>
+<hr />
+<h2 class="section-check" id="check-yourself">Check yourself</h2>
+<ol class="check-list">
+<li>What's the difference between a parameter and a hyper-parameter?</li>
+<li>Why random search instead of trying every combination?</li>
+<li>Tuning lost on the test set. Why do we still use the tuned settings?</li>
+<li>What mattered more on this project, data decisions or model tuning?</li>
+</ol>
+<hr />
+<h2 class="section-qa" id="questions-answers">Questions &amp; answers</h2>
+<blockquote>
+<p>Add questions at the bottom. Format: <strong>Q (date, name):</strong> ... then <strong>A:</strong> ...</p>
+</blockquote>
+<p class="qa-q"><strong>Q (2026-12-03, Claude, an expected question):</strong> Isn't it embarrassing to report that tuning didn't help?</p>
+<p class="qa-a"><strong>A:</strong> No, it's a finding. It tells the reader the limit isn't the model's settings. It's the data (Lesson
+10's ceiling and the train/test shift). Reporting only the experiments that "worked" is called <em>cherry-picking</em>,
+and examiners know to look for it.</p>
+<button class="mark-read" type="button" data-page="12-tuning.html">Mark this lesson as read</button>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="11-reading-our-code.html"><small>Previous</small>Reading our code</a><a class="next" href="13-final-evaluation.html"><small>Next</small>The final model, evaluated and explained</a></nav>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#121-parameters-vs-hyper-parameters">12.1 Parameters vs hyper-parameters</a></li><li><a href="#122-xgboosts-main-knobs">12.2 XGBoost's main knobs</a></li><li><a href="#123-random-search-not-trying-everything">12.3 Random search: not trying everything</a></li><li><a href="#124-the-result">12.4 The result</a></li><li><a href="#125-why-each-result-happened">12.5 Why each result happened</a></li><li><a href="#126-the-big-lesson">12.6 The big lesson</a></li><li><a href="#check-yourself">Check yourself</a></li><li><a href="#questions-answers">Questions &amp; answers</a></li></ol></nav>
+</div>
+</main>
+<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>

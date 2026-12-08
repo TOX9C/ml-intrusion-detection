@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second dataset: CIC-IDS2017 (D2) · Learn ML-IDS</title>
+<meta name="description" content="Why the same recipe scores 0.996 there, and the zero-day test">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the lesson</a>
+<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
+  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
+  <ol class="lessons">
+<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="04-preparing-the-data.html" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="06-measuring-a-model.html" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="07-reading-our-results.html" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="08-decisions.html" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="12-tuning.html" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="13-final-evaluation.html" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="14-cicids2017.html" class="current" aria-current="page" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="15-report-and-defense.html" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
+  </ol>
+  <button class="theme" type="button">Switch light / dark</button>
+</aside>
+<main id="content">
+<header class="lesson-head">
+  <p class="kicker">Lesson 14 · 25 min<span class="chip">D2</span></p>
+  <h1>Second dataset: CIC-IDS2017 (D2)</h1>
+  <p class="outcome">After this you can explain: Why the same recipe scores 0.996 there, and the zero-day test</p>
+</header>
+<div class="lesson-grid">
+  <article class="prose">
+
+<p><strong>Goal:</strong> understand why the same recipe scores 0.531 on one dataset and 0.996 on another, and why the zero-day
+test matters more than either number.
+Notebook: <code>ml-ids/notebooks/09_cicids2017.ipynb</code>. Code: <code>src/cicids.py</code>, <code>src/d2.py</code>, <code>src/d2_checks.py</code>.</p>
+<hr />
+<h2 id="141-why-a-second-dataset-at-all">14.1 Why a second dataset at all?</h2>
+<p>Every choice so far (weights, features, settings) was made on UNSW-NB15. Maybe we accidentally tuned to its
+quirks. The fair test is to apply <strong>the exact same recipe, with nothing re-tuned</strong>, to a different dataset.</p>
+<h2 id="142-the-data-and-what-we-did-to-it">14.2 The data, and what we did to it</h2>
+<p>CIC-IDS2017: five days (Monday–Friday, July 2017) of lab traffic from the Canadian Institute for Cybersecurity.
+The original files have known errors (Lesson 3), so we use the <strong>corrected version</strong> by Engelen et al. (2021).</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drop IP addresses, client port, timestamps, flow ids</td>
+<td>They identify <em>machines and moments</em>. A model could memorize "the attacker's IP"</td>
+</tr>
+<tr>
+<td>Drop the ~12,000 "Attempted" rows</td>
+<td>Failed attacks with no payload; they look like normal traffic</td>
+</tr>
+<tr>
+<td>Group 14 labels into 8 families</td>
+<td>e.g. FTP-Patator + SSH-Patator → BruteForce</td>
+</tr>
+<tr>
+<td>Make our own split: 2/3 train, 1/3 test, duplicates kept together</td>
+<td>There's no official split</td>
+</tr>
+</tbody>
+</table>
+<p>Result: 2.09 million flows, 83 features. <strong>76% benign</strong>, and Heartbleed has only 11 flows (4 in the test set).</p>
+<h2 id="143-the-scores">14.3 The scores</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>UNSW-NB15</th>
+<th>CIC-IDS2017</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random Forest baseline</td>
+<td>0.512</td>
+<td>0.985</td>
+</tr>
+<tr>
+<td><strong>Our recipe</strong></td>
+<td><strong>0.531</strong></td>
+<td><strong>0.996</strong></td>
+</tr>
+<tr>
+<td>Ceiling (perfect model)</td>
+<td>0.765</td>
+<td>1.000</td>
+</tr>
+</tbody>
+</table>
+<p>Chart: <code>figures/18_two_datasets.png</code>.</p>
+<figure class="chart"><a class="zoom" href="figures/18_two_datasets.png"><img alt="Chart 18: two datasets" loading="lazy" src="figures/18_two_datasets.png" /></a><figcaption>Chart 18: two datasets · click to enlarge</figcaption></figure><p><strong>Why is CIC-IDS2017 so much easier?</strong> Its ceiling is 1.0: no two identical flows carry different labels. Each
+attack was produced by one tool against one lab server, so its flows are very regular. <strong>The model didn't get
+better. The data is easier.</strong> That's why so many CIC-IDS2017 papers report 99%+, and why you can't compare
+scores across datasets.</p>
+<p><strong>Did the recipe transfer?</strong> Yes. It still beats the baseline, especially on the rare classes (Infiltration
+1.000 vs 0.909, WebAttack 0.971 vs 0.957).</p>
+<h2 id="144-check-1-is-the-port-a-giveaway">14.4 Check 1: is the port a giveaway?</h2>
+<p>In a lab, each tool attacks one port (SSH → 22, FTP → 21). Without <code>Dst Port</code> the score goes from 0.996 to
+<strong>0.992</strong>. The port helps a little, but the model doesn't need it.</p>
+<h2 id="145-check-2-the-zero-day-test-the-most-important-result">14.5 Check 2: the zero-day test (the most important result)</h2>
+<p><strong>The question:</strong> real attackers use new tools. What happens with an attack the model has never seen?</p>
+<p><strong>The test:</strong> train without one attack family, then show the model that family's test flows. It can't name the
+attack. The question is whether it at least <strong>raises an alarm</strong> (any label except Benign).</p>
+<table>
+<thead>
+<tr>
+<th>Hidden family</th>
+<th>Flows that still raised an alarm</th>
+<th>What it called them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DDoS</td>
+<td>35%</td>
+<td>DoS (the closest family it knew), or Benign</td>
+</tr>
+<tr>
+<td>PortScan</td>
+<td>0.02%</td>
+<td>Benign</td>
+</tr>
+<tr>
+<td>BruteForce</td>
+<td>0.09%</td>
+<td>Benign</td>
+</tr>
+<tr>
+<td>Bot</td>
+<td>0%</td>
+<td>Benign</td>
+</tr>
+</tbody>
+</table>
+<p>Chart: <code>figures/19_zero_day.png</code>.</p>
+<figure class="chart"><a class="zoom" href="figures/19_zero_day.png"><img alt="Chart 19: zero day" loading="lazy" src="figures/19_zero_day.png" /></a><figcaption>Chart 19: zero day · click to enlarge</figcaption></figure><p><strong>The 0.996 model is nearly blind to new attacks.</strong> A supervised model learns "these specific attacks vs
+everything else", and "everything else" includes Benign, so anything unfamiliar lands in the biggest box. It
+learned <em>the attacks it was shown</em>, not <em>what makes traffic malicious</em>.</p>
+<p><strong>This is the evidence for our future work:</strong> a real IDS needs an <strong>anomaly detector</strong> beside the classifier, one
+that learns what <em>normal</em> looks like and flags anything unusual.</p>
+<blockquote>
+<p>Say it in the meeting: <em>"Our recipe scores 0.996 on CIC-IDS2017, but when we hid an attack family from
+training, almost none of its flows raised an alarm. High benchmark scores measure recognition of known
+attacks, not protection against new ones."</em></p>
+</blockquote>
+<hr />
+<h2 class="section-check" id="check-yourself">Check yourself</h2>
+<ol class="check-list">
+<li>Why don't we re-tune anything on CIC-IDS2017?</li>
+<li>Why is CIC-IDS2017 so much easier than UNSW-NB15? (Hint: the ceiling.)</li>
+<li>What does removing the port tell us?</li>
+<li>Describe the zero-day test in your own words. Why did the model call hidden attacks "Benign"?</li>
+<li>What does this suggest a real IDS needs?</li>
+</ol>
+<hr />
+<h2 class="section-qa" id="questions-answers">Questions &amp; answers</h2>
+<blockquote>
+<p>Add questions at the bottom. Format: <strong>Q (date, name):</strong> ... then <strong>A:</strong> ...</p>
+</blockquote>
+<p class="qa-q"><strong>Q (2026-12-03, Claude, an expected question):</strong> Why was DDoS partly caught when the others weren't?</p>
+<p class="qa-a"><strong>A:</strong> DDoS is a <em>distributed</em> version of DoS, many machines flooding one server. The model knew DoS, and many
+DDoS flows look like DoS flows, so 35% were labeled DoS and raised an alarm. PortScan, BruteForce and Bot have
+no close relative among the remaining families, so they fell into Benign.</p>
+<button class="mark-read" type="button" data-page="14-cicids2017.html">Mark this lesson as read</button>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="13-final-evaluation.html"><small>Previous</small>The final model, evaluated and explained</a><a class="next" href="15-report-and-defense.html"><small>Next</small>The report, the meeting and the defense</a></nav>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#141-why-a-second-dataset-at-all">14.1 Why a second dataset at all?</a></li><li><a href="#142-the-data-and-what-we-did-to-it">14.2 The data, and what we did to it</a></li><li><a href="#143-the-scores">14.3 The scores</a></li><li><a href="#144-check-1-is-the-port-a-giveaway">14.4 Check 1: is the port a giveaway?</a></li><li><a href="#145-check-2-the-zero-day-test-the-most-important-result">14.5 Check 2: the zero-day test (the most important result)</a></li><li><a href="#check-yourself">Check yourself</a></li><li><a href="#questions-answers">Questions &amp; answers</a></li></ol></nav>
+</div>
+</main>
+<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+task,features,accuracy,macro_f1,weighted_f1
+binary,with TTL features,0.8923,0.8885,0.8906
+binary,without TTL features,0.891,0.8871,0.8892
+multi-class,with TTL features,0.6948,0.5118,0.7449
+multi-class,without TTL features,0.6928,0.4985,0.7422

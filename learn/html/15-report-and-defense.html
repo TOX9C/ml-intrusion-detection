@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The report, the meeting, and the defense · Learn ML-IDS</title>
+<meta name="description" content="The 60-second story, who presents what, and answers to hard questions">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the lesson</a>
+<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
+  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
+  <ol class="lessons">
+<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="04-preparing-the-data.html" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="06-measuring-a-model.html" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="07-reading-our-results.html" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="08-decisions.html" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="12-tuning.html" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="13-final-evaluation.html" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="14-cicids2017.html" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="15-report-and-defense.html" class="current" aria-current="page" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
+  </ol>
+  <button class="theme" type="button">Switch light / dark</button>
+</aside>
+<main id="content">
+<header class="lesson-head">
+  <p class="kicker">Lesson 15 · 30 min</p>
+  <h1>The report, the meeting, and the defense</h1>
+  <p class="outcome">After this you can explain: The 60-second story, who presents what, and answers to hard questions</p>
+</header>
+<div class="lesson-grid">
+  <article class="prose">
+
+<p><strong>Goal:</strong> turn everything into a story you can tell in 15 minutes, and answer the hard questions calmly.
+Files: <code>report/REPORT.md</code> (and <code>.docx</code>), <code>slides/</code>, all figures in <code>ml-ids/figures/</code>.</p>
+<hr />
+<h2 id="151-the-whole-project-in-60-seconds-memorize-this">15.1 The whole project in 60 seconds (memorize this)</h2>
+<blockquote>
+<p>"We trained machine-learning models to recognize network attacks from flow records, using UNSW-NB15 with its
+official split. We were strict about honesty: nothing learned from the test set, every choice made by
+cross-validation, and macro-F1 instead of accuracy. Our final XGBoost model reaches macro-F1 0.53, against a
+best-possible 0.77 on this data, and catches 99% of attacks as an alarm. We showed that two attack types can't
+be separated in this dataset at all, that data decisions mattered far more than tuning, and that the model
+leans on a lab artefact (TTL) for normal traffic, though it doesn't need it. The same recipe scores 0.996 on
+CIC-IDS2017, but a zero-day test shows what that number does and doesn't mean."</p>
+</blockquote>
+<h2 id="152-the-story-arc-one-slide-or-report-section-each">15.2 The story arc (one slide or report section each)</h2>
+<ol>
+<li><strong>Problem:</strong> rules miss attack variants, so learn attacks from data. <em>(Lesson 1)</em></li>
+<li><strong>Data:</strong> UNSW-NB15. Show the class chart and the problems we found. <em>(Lessons 3–4, figures 01–04)</em></li>
+<li><strong>How we measure:</strong> why accuracy lies, so macro-F1. <em>(Lesson 6, figure 05)</em></li>
+<li><strong>Baselines:</strong> Random Forest 0.51; the Backdoor problem. <em>(Lesson 7, figures 06–07)</em></li>
+<li><strong>Fixing imbalance:</strong> 8 setups, square-root weights win. <em>(Lesson 9, figure 08)</em></li>
+<li><strong>The ceiling:</strong> 0.765 is the best possible; where the room is. <em>(Lesson 10, figure 11)</em></li>
+<li><strong>Features and tuning:</strong> top 30; tuning didn't help, and that's a finding. <em>(Lessons 10, 12, figures 12, 14)</em></li>
+<li><strong>Final model and explanations:</strong> 99% of attacks caught; what drives each class. <em>(Lesson 13, figures 15–17)</em></li>
+<li><strong>Second dataset:</strong> 0.996, and why that's not the whole truth. <em>(Lesson 14, figures 18–19)</em></li>
+<li><strong>Limitations and future work.</strong></li>
+</ol>
+<h2 id="153-who-presents-what-suggested">15.3 Who presents what (suggested)</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Person</th>
+<th>Lessons to master</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–3 (problem, data, metrics)</td>
+<td>B (data person)</td>
+<td>1, 3, 4, 6</td>
+</tr>
+<tr>
+<td>4–7 (experiments)</td>
+<td>A (pipeline person)</td>
+<td>5, 7, 9, 10, 11, 12</td>
+</tr>
+<tr>
+<td>8–10 (final, second dataset, limits)</td>
+<td>C (research person)</td>
+<td>2, 13, 14</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Everyone</strong> must be able to answer the questions in 15.5. The examiner may ask anyone anything.</p>
+<h2 id="154-using-the-report-draft">15.4 Using the report draft</h2>
+<p><code>report/REPORT.md</code> is a complete draft built from our results. <strong>It's a draft, not your submission.</strong>
+1. Check your university's rules on AI assistance and disclose it if required.
+2. Each person rewrites the chapters for their part in their own words. If you can't explain a sentence, find
+   it in the lessons first.
+3. Fill in the names, university and dates, and complete the references (open each one).
+4. Regenerate the Word file after editing: <code>python report/build.py</code> (it makes <code>report/REPORT.docx</code>).</p>
+<h2 id="155-hard-questions-with-answers">15.5 Hard questions, with answers</h2>
+<p><strong>"Why is your accuracy only 72% when papers report 99%?"</strong>
+Those papers usually use random splits (duplicates on both sides), resample before splitting, or report accuracy
+only. We use the official split and macro-F1. Our same recipe scores 0.9999 accuracy on CIC-IDS2017, so we <em>can</em>
+produce 99%. On UNSW-NB15 the honest number is lower, and we measured why: the ceiling is 0.765.</p>
+<p><strong>"Why not deep learning?"</strong>
+On tabular data tree ensembles match or beat neural networks (Grinsztajn et al., NeurIPS 2022), train in
+minutes, and can be explained with SHAP. Our analysis also shows the limit is the data (the ceiling), not
+model capacity.</p>
+<p><strong>"How do you know you didn't leak test data?"</strong>
+Everything learned is inside a pipeline fitted on train only. Every choice was made by cross-validation on
+train, with identical rows kept in one fold, and the rules were fixed before each experiment. We even caught
+and fixed a subtle leak in our own feature-selection folds (Lesson 10).</p>
+<p><strong>"Is your model cheating with TTL?"</strong>
+It <em>uses</em> TTL, especially for recognizing normal traffic (SHAP shows that). But removing every TTL feature costs
+only about 0.01 of macro-F1, so it doesn't <em>need</em> it. We report this as a limitation.</p>
+<p><strong>"Why are Analysis and Backdoor so bad?"</strong>
+Most of their flows are identical to Exploits or DoS flows with a different label. No model can separate
+identical inputs: their best possible F1 is 0.16 and 0.19.</p>
+<p><strong>"Why didn't you choose top-20 features? It had a better test score."</strong>
+Choosing by test score would make that score optimistic. Our rule, fixed before the experiment, picked the
+smallest set within 0.01 of the best <em>cross-validation</em> score.</p>
+<p><strong>"Would this work on a real network?"</strong>
+Not out of the box. Both datasets are lab traffic, and the zero-day test shows a supervised model struggles with
+attacks it never saw. A real deployment needs retraining on local traffic and an anomaly detector for unknown
+attacks. That's our future work.</p>
+<p><strong>"What's your contribution if others already did ML-IDS?"</strong>
+An honest, reproducible evaluation: a leakage-safe pipeline, a ceiling analysis that explains the remaining
+error, controlled comparisons showing data decisions matter more than tuning, shortcut checks, explanations,
+and a second dataset with a zero-day test. Most student projects just report 99% accuracy.</p>
+<p><strong>"Why square-root weights? Isn't that arbitrary?"</strong>
+It's the middle point between no weighting and fully balanced weighting. We compared all of them (plus SMOTE)
+with cross-validation, and it won in both models.</p>
+<h2 id="156-meeting-day-checklist">15.6 Meeting-day checklist</h2>
+<ul>
+<li>[ ] Everyone has run notebooks 01–09 at least once on their own laptop or Colab.</li>
+<li>[ ] Everyone can say 15.1 without notes.</li>
+<li>[ ] Slides use the figures from <code>ml-ids/figures/</code> (don't redraw them).</li>
+<li>[ ] One rehearsal with a teammate playing the supervisor, using 15.5.</li>
+<li>[ ] Bring the list of questions for the supervisor (TEAM-PLAN §8).</li>
+</ul>
+<hr />
+<h2 class="section-qa" id="questions-answers">Questions &amp; answers</h2>
+<blockquote>
+<p>Add questions at the bottom. Format: <strong>Q (date, name):</strong> ... then <strong>A:</strong> ...</p>
+</blockquote>
+<p class="qa-q"><strong>Q (2026-12-03, Claude, an expected question):</strong> The report was drafted by an AI. Is that allowed?</p>
+<p class="qa-a"><strong>A:</strong> It depends on your university's rules, so check them and disclose AI use if required. Either way, treat
+the draft as a detailed outline of <em>your</em> results. Rewrite it in your own words, and make sure you can defend
+every sentence. That's what the lessons are for.</p>
+<button class="mark-read" type="button" data-page="15-report-and-defense.html">Mark this lesson as read</button>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="14-cicids2017.html"><small>Previous</small>Second dataset: CIC-IDS2017</a><a class="next" href="glossary.html"><small>Next</small>Glossary</a></nav>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#151-the-whole-project-in-60-seconds-memorize-this">15.1 The whole project in 60 seconds (memorize this)</a></li><li><a href="#152-the-story-arc-one-slide-or-report-section-each">15.2 The story arc (one slide or report section each)</a></li><li><a href="#153-who-presents-what-suggested">15.3 Who presents what (suggested)</a></li><li><a href="#154-using-the-report-draft">15.4 Using the report draft</a></li><li><a href="#155-hard-questions-with-answers">15.5 Hard questions, with answers</a></li><li><a href="#156-meeting-day-checklist">15.6 Meeting-day checklist</a></li><li><a href="#questions-answers">Questions &amp; answers</a></li></ol></nav>
+</div>
+</main>
+<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>

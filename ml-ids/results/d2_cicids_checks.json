@@ -1,0 +1,46 @@
+{
+ "no_port": {
+  "accuracy": 0.9999,
+  "macro_f1": 0.9916,
+  "weighted_f1": 0.9999,
+  "seconds": 327
+ },
+ "zero_day": {
+  "DDoS": {
+   "test_rows": 31715,
+   "share_flagged_as_attack": 0.3516,
+   "labels_given": {
+    "Benign": 20564,
+    "DoS": 11130,
+    "PortScan": 21
+   },
+   "seconds": 200
+  },
+  "PortScan": {
+   "test_rows": 76945,
+   "share_flagged_as_attack": 0.0002,
+   "labels_given": {
+    "Benign": 76927,
+    "DDoS": 18
+   },
+   "seconds": 186
+  },
+  "BruteForce": {
+   "test_rows": 2311,
+   "share_flagged_as_attack": 0.0009,
+   "labels_given": {
+    "Benign": 2309,
+    "PortScan": 2
+   },
+   "seconds": 237
+  },
+  "Bot": {
+   "test_rows": 245,
+   "share_flagged_as_attack": 0.0,
+   "labels_given": {
+    "Benign": 245
+   },
+   "seconds": 235
+  }
+ }
+}
