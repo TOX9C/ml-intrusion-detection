@@ -25,8 +25,7 @@ Read the lessons **in order**. Each one builds on the one before it.
 ## Read it as a website
 
 Open **`learn/html/index.html`** in any browser (double-click it). Same lessons, plus the charts shown
-inside each lesson, a list of sections on the side, a glossary search, and a "mark as read" button that
-remembers your progress in that browser.
+inside each lesson, previous / next links, and a search box on the glossary.
 
 The `.md` files are the source. After changing one (for example, adding a Q&A), rebuild the website:
 

@@ -3,48 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The final model, evaluated and explained · Learn ML-IDS</title>
+<title>The final model, evaluated and explained</title>
 <meta name="description" content="Final numbers, the alarm view, memorization check, SHAP explanations">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#content">Skip to the lesson</a>
-<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
-<aside id="sidebar" class="sidebar">
-  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
-  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
-  <ol class="lessons">
-<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="04-preparing-the-data.html" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="06-measuring-a-model.html" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="07-reading-our-results.html" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="08-decisions.html" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="12-tuning.html" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="13-final-evaluation.html" class="current" aria-current="page" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="14-cicids2017.html" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="15-report-and-defense.html" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
-  </ol>
-  <button class="theme" type="button">Switch light / dark</button>
-</aside>
-<main id="content">
-<header class="lesson-head">
-  <p class="kicker">Lesson 13 · 30 min</p>
-  <h1>The final model, evaluated and explained</h1>
-  <p class="outcome">After this you can explain: Final numbers, the alarm view, memorization check, SHAP explanations</p>
-</header>
-<div class="lesson-grid">
-  <article class="prose">
+<main>
+<nav class="top"><a href="index.html">All lessons</a><span>Lesson 13 of 15</span></nav>
+<h1>The final model, evaluated and explained</h1>
 
 <p><strong>Goal:</strong> know the final numbers, what they mean for a real security team, and how to explain <em>why</em> the model
 makes a decision.
@@ -160,7 +127,7 @@ tuning (Lesson 12).</p>
 </tbody>
 </table>
 <p>Chart: <code>figures/15_confusion_matrix_final.png</code>.</p>
-<figure class="chart"><a class="zoom" href="figures/15_confusion_matrix_final.png"><img alt="Chart 15: confusion matrix final" loading="lazy" src="figures/15_confusion_matrix_final.png" /></a><figcaption>Chart 15: confusion matrix final · click to enlarge</figcaption></figure><h2 id="133-as-an-alarm-system">13.3 As an alarm system</h2>
+<figure class="chart"><a href="figures/15_confusion_matrix_final.png"><img alt="Chart 15: confusion matrix final" loading="lazy" src="figures/15_confusion_matrix_final.png" /></a><figcaption>Chart 15: confusion matrix final</figcaption></figure><h2 id="133-as-an-alarm-system">13.3 As an alarm system</h2>
 <p>A security team first asks: <em>does the alarm go off for attacks?</em> Count any non-"Normal" prediction as an alarm:</p>
 <ul>
 <li><strong>99.2% of attacks trigger the alarm.</strong> Only 0.8% slip through.</li>
@@ -185,7 +152,7 @@ Reconnaissance because service = http, −0.2 because sbytes = 934…". These ar
 from game theory: the features are players in a team, and the prediction is the team's score, shared fairly
 by asking how much each player adds on average in every possible line-up.</p>
 <p><strong>Which features drive which class</strong> (<code>figures/16_shap_by_class.png</code>):</p>
-<figure class="chart"><a class="zoom" href="figures/16_shap_by_class.png"><img alt="Chart 16: shap by class" loading="lazy" src="figures/16_shap_by_class.png" /></a><figcaption>Chart 16: shap by class · click to enlarge</figcaption></figure><table>
+<figure class="chart"><a href="figures/16_shap_by_class.png"><img alt="Chart 16: shap by class" loading="lazy" src="figures/16_shap_by_class.png" /></a><figcaption>Chart 16: shap by class</figcaption></figure><table>
 <thead>
 <tr>
 <th>Class</th>
@@ -230,7 +197,7 @@ by asking how much each player adds on average in every possible line-up.</p>
 because it was HTTP, between two machines with only one recent connection (a single probe), with small
 answers. An analyst can check each of those reasons. That's what makes an ML-based IDS trustworthy rather
 than a black box.</p>
-<figure class="chart"><a class="zoom" href="figures/17_one_flow_explained.png"><img alt="Chart 17: one flow explained" loading="lazy" src="figures/17_one_flow_explained.png" /></a><figcaption>Chart 17: one flow explained · click to enlarge</figcaption></figure><h2 id="136-speed">13.6 Speed</h2>
+<figure class="chart"><a href="figures/17_one_flow_explained.png"><img alt="Chart 17: one flow explained" loading="lazy" src="figures/17_one_flow_explained.png" /></a><figcaption>Chart 17: one flow explained</figcaption></figure><h2 id="136-speed">13.6 Speed</h2>
 <p>About <strong>15,000 flows per second</strong> on a laptop. A busy company network makes roughly 1,000–10,000 new flows per
 second, so it could keep up. The model file is about 180 MB.</p>
 <hr />
@@ -252,13 +219,8 @@ fake?</p>
 <p class="qa-a"><strong>A:</strong> No. We removed all TTL features and retrained (Lesson 10): macro-F1 dropped only about 0.01. So the model
 <em>uses</em> TTL when it's available, because it's the easiest signal, but other features carry nearly the same
 information. The SHAP chart shows what the model prefers, not what it needs. Both facts go in the report.</p>
-<button class="mark-read" type="button" data-page="13-final-evaluation.html">Mark this lesson as read</button>
-<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="12-tuning.html"><small>Previous</small>Tuning the model&#x27;s settings</a><a class="next" href="14-cicids2017.html"><small>Next</small>Second dataset: CIC-IDS2017</a></nav>
-  </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#131-the-final-model-in-one-line">13.1 The final model, in one line</a></li><li><a href="#132-the-numbers">13.2 The numbers</a></li><li><a href="#133-as-an-alarm-system">13.3 As an alarm system</a></li><li><a href="#134-does-memorizing-help-no">13.4 Does memorizing help? No.</a></li><li><a href="#135-explaining-decisions-shap-values">13.5 Explaining decisions: SHAP values</a></li><li><a href="#136-speed">13.6 Speed</a></li><li><a href="#check-yourself">Check yourself</a></li><li><a href="#questions-answers">Questions &amp; answers</a></li></ol></nav>
-</div>
+<nav class="pager"><a href="12-tuning.html">← Tuning the model&#x27;s settings</a><a href="14-cicids2017.html">Second dataset: CIC-IDS2017 →</a></nav>
 </main>
-<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
 <script src="app.js"></script>
 </body>
 </html>

@@ -3,138 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>All lessons · Learn ML-IDS</title>
+<title>Learn the project</title>
 <meta name="description" content="Lessons that teach the ML intrusion-detection project from zero.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#content">Skip to the lesson</a>
-<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
-<aside id="sidebar" class="sidebar">
-  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
-  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
-  <ol class="lessons">
-<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="04-preparing-the-data.html" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="06-measuring-a-model.html" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="07-reading-our-results.html" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="08-decisions.html" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="12-tuning.html" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="13-final-evaluation.html" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="14-cicids2017.html" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="15-report-and-defense.html" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
-  </ol>
-  <button class="theme" type="button">Switch light / dark</button>
-</aside>
-<main id="content">
-<header class="hero">
-  <p class="kicker">Graduation project · Machine Learning-Based Intrusion Detection</p>
-  <h1>Learn the whole project, <em>from zero.</em></h1>
-  <p class="outcome">15 short lessons, read in order. Each one builds on the one before it and ends with
-  questions to check yourself, then the questions the team has actually asked.</p>
-  <div class="hero-stats">
-    <div><b>0.531</b><span>final macro-F1 on UNSW-NB15</span></div>
-    <div><b>0.765</b><span>the best any model could reach</span></div>
-    <div><b>99.2%</b><span>of attacks raise an alarm</span></div>
-    <div><b>0.996</b><span>same recipe on CIC-IDS2017</span></div>
-  </div>
-  <a class="start" href="01-networks-and-attacks.html" data-continue>Start with lesson 1 →</a>
-</header>
-<ol class="cards">
-<li><a class="card" href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html">
-  <span class="card-n">01</span>
-  <span class="card-body"><strong>Networks and attacks</strong><span>What a packet and a flow are, and what each of the 9 attack types does</span>
-  <span class="card-meta">25 min</span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html">
-  <span class="card-n">02</span>
-  <span class="card-body"><strong>What machine learning is</strong><span>Features, labels, training, testing, and why the test set is sacred</span>
-  <span class="card-meta">25 min<span class="chip">D3</span></span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="03-the-dataset.html" data-page="03-the-dataset.html">
-  <span class="card-n">03</span>
-  <span class="card-body"><strong>Our dataset: UNSW-NB15</strong><span>Where the data comes from, what one row means, and why we picked it</span>
-  <span class="card-meta">25 min<span class="chip">D1</span><span class="chip">D2</span></span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="04-preparing-the-data.html" data-page="04-preparing-the-data.html">
-  <span class="card-n">04</span>
-  <span class="card-body"><strong>Preparing the data</strong><span>The problems we found in the data and how we fixed each one</span>
-  <span class="card-meta">30 min<span class="chip">D6</span></span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="05-the-models.html" data-page="05-the-models.html">
-  <span class="card-n">05</span>
-  <span class="card-body"><strong>The models</strong><span>How Logistic Regression, a Decision Tree, a Random Forest and XGBoost work</span>
-  <span class="card-meta">30 min<span class="chip">D4</span><span class="chip">D7</span><span class="chip">D8</span></span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="06-measuring-a-model.html" data-page="06-measuring-a-model.html">
-  <span class="card-n">06</span>
-  <span class="card-body"><strong>Measuring a model</strong><span>Accuracy, precision, recall, F1, macro-F1 and the confusion matrix</span>
-  <span class="card-meta">30 min<span class="chip">D5</span></span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="07-reading-our-results.html" data-page="07-reading-our-results.html">
-  <span class="card-n">07</span>
-  <span class="card-body"><strong>Reading our results</strong><span>Why each score is high or low</span>
-  <span class="card-meta">30 min</span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="08-decisions.html" data-page="08-decisions.html">
-  <span class="card-n">08</span>
-  <span class="card-body"><strong>All decisions, one card each</strong><span>Every choice we made, why we made it, and what we rejected</span>
-  <span class="card-meta">reference<span class="chip">D1–D10</span></span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html">
-  <span class="card-n">09</span>
-  <span class="card-body"><strong>The rare-class experiment</strong><span>How we compared 8 setups fairly with cross-validation, and why XGBoost + sqrt weights won</span>
-  <span class="card-meta">30 min<span class="chip">D10</span></span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html">
-  <span class="card-n">10</span>
-  <span class="card-body"><strong>The ceiling and feature selection</strong><span>The best score any model could reach, where our errors come from, and which features we kept</span>
-  <span class="card-meta">30 min<span class="chip">D8</span></span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="11-reading-our-code.html" data-page="11-reading-our-code.html">
-  <span class="card-n">11</span>
-  <span class="card-body"><strong>Reading our code</strong><span>What every file in `ml-ids/src` does, and how to read a test</span>
-  <span class="card-meta">30 min</span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="12-tuning.html" data-page="12-tuning.html">
-  <span class="card-n">12</span>
-  <span class="card-body"><strong>Tuning the model&#x27;s settings</strong><span>Hyper-parameters, random search, and why tuning barely helped</span>
-  <span class="card-meta">25 min<span class="chip">D11</span></span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="13-final-evaluation.html" data-page="13-final-evaluation.html">
-  <span class="card-n">13</span>
-  <span class="card-body"><strong>The final model, evaluated and explained</strong><span>Final numbers, the alarm view, memorization check, SHAP explanations</span>
-  <span class="card-meta">30 min</span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="14-cicids2017.html" data-page="14-cicids2017.html">
-  <span class="card-n">14</span>
-  <span class="card-body"><strong>Second dataset: CIC-IDS2017</strong><span>Why the same recipe scores 0.996 there, and the zero-day test</span>
-  <span class="card-meta">25 min<span class="chip">D2</span></span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="15-report-and-defense.html" data-page="15-report-and-defense.html">
-  <span class="card-n">15</span>
-  <span class="card-body"><strong>The report, the meeting and the defense</strong><span>The 60-second story, who presents what, and answers to hard questions</span>
-  <span class="card-meta">30 min</span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li><li><a class="card" href="glossary.html" data-page="glossary.html">
-  <span class="card-n">Aa</span>
-  <span class="card-body"><strong>Glossary</strong><span>Every word, in one line</span>
-  <span class="card-meta">reference</span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li>
+<main>
+<h1>Learn the project from zero</h1>
+<p class="lead">Machine-learning intrusion detection, explained in 15 lessons. Read them in order.
+Each one ends with questions to check yourself and the questions the team has asked.</p>
+<ol class="index">
+<li><a href="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="m">25 min</span></a><p>What a packet and a flow are, and what each of the 9 attack types does</p></li>
+<li><a href="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="m">25 min</span></a><p>Features, labels, training, testing, and why the test set is sacred</p></li>
+<li><a href="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="m">25 min</span></a><p>Where the data comes from, what one row means, and why we picked it</p></li>
+<li><a href="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="m">30 min</span></a><p>The problems we found in the data and how we fixed each one</p></li>
+<li><a href="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="m">30 min</span></a><p>How Logistic Regression, a Decision Tree, a Random Forest and XGBoost work</p></li>
+<li><a href="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="m">30 min</span></a><p>Accuracy, precision, recall, F1, macro-F1 and the confusion matrix</p></li>
+<li><a href="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="m">30 min</span></a><p>Why each score is high or low</p></li>
+<li><a href="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="m">reference</span></a><p>Every choice we made, why we made it, and what we rejected</p></li>
+<li><a href="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="m">30 min</span></a><p>How we compared 8 setups fairly with cross-validation, and why XGBoost + sqrt weights won</p></li>
+<li><a href="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="m">30 min</span></a><p>The best score any model could reach, where our errors come from, and which features we kept</p></li>
+<li><a href="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="m">30 min</span></a><p>What every file in <code>ml-ids/src</code> does, and how to read a test</p></li>
+<li><a href="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="m">25 min</span></a><p>Hyper-parameters, random search, and why tuning barely helped</p></li>
+<li><a href="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="m">30 min</span></a><p>Final numbers, the alarm view, memorization check, SHAP explanations</p></li>
+<li><a href="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="m">25 min</span></a><p>Why the same recipe scores 0.996 there, and the zero-day test</p></li>
+<li><a href="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="m">30 min</span></a><p>The 60-second story, who presents what, and answers to hard questions</p></li>
+<li><a href="glossary.html"><span class="n">—</span><span class="t">Glossary</span><span class="m">reference</span></a><p>Every word, in one line</p></li>
 </ol>
-<article class="prose guide">
 <h2 id="how-to-use-these-files">How to use these files</h2>
 <ol>
 <li><strong>Read a lesson, then try to explain it out loud</strong> to a teammate without looking. The parts where you get
@@ -152,9 +48,7 @@
 <p>Every number here comes from our own notebooks (<code>ml-ids/notebooks/</code>) or from the research notes
 (<code>research/</code>). If a number in a lesson ever disagrees with a notebook, the notebook wins. Tell Claude, and the
 lesson gets fixed.</p>
-</article>
 </main>
-<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
 <script src="app.js"></script>
 </body>
 </html>

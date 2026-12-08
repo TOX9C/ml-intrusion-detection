@@ -3,48 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>All decisions, one card each · Learn ML-IDS</title>
+<title>All decisions, one card each</title>
 <meta name="description" content="Every choice we made, why we made it, and what we rejected">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#content">Skip to the lesson</a>
-<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
-<aside id="sidebar" class="sidebar">
-  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
-  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
-  <ol class="lessons">
-<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="04-preparing-the-data.html" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="06-measuring-a-model.html" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="07-reading-our-results.html" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="08-decisions.html" class="current" aria-current="page" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="12-tuning.html" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="13-final-evaluation.html" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="14-cicids2017.html" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="15-report-and-defense.html" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
-  </ol>
-  <button class="theme" type="button">Switch light / dark</button>
-</aside>
-<main id="content">
-<header class="lesson-head">
-  <p class="kicker">Lesson 8 · reference<span class="chip">D1–D10</span></p>
-  <h1>All decisions, one card each</h1>
-  <p class="outcome">After this you can explain: Every choice we made, why we made it, and what we rejected</p>
-</header>
-<div class="lesson-grid">
-  <article class="prose">
+<main>
+<nav class="top"><a href="index.html">All lessons</a><span>Lesson 8 of 15</span></nav>
+<h1>All decisions, one card each</h1>
 
 <p>Every important choice in the project, in one place. Each card has: the question, what we chose, why,
 what we rejected, what the supervisor might ask, and its status.
@@ -102,7 +69,7 @@ This is the detailed version of <code>TEAM-PLAN.md §2</code>. <strong>When a de
 <li><strong>He might ask:</strong> "Why not accuracy?" → Show the accuracy vs macro-F1 chart (<code>figures/05_accuracy_vs_macro_f1.png</code>).</li>
 <li><strong>Learn it:</strong> Lesson 6.</li>
 </ul>
-<figure class="chart"><a class="zoom" href="figures/05_accuracy_vs_macro_f1.png"><img alt="Chart 05: accuracy vs macro f1" loading="lazy" src="figures/05_accuracy_vs_macro_f1.png" /></a><figcaption>Chart 05: accuracy vs macro f1 · click to enlarge</figcaption></figure><h2 id="d6-how-do-we-split-the-data">D6 — How do we split the data? ✅</h2>
+<figure class="chart"><a href="figures/05_accuracy_vs_macro_f1.png"><img alt="Chart 05: accuracy vs macro f1" loading="lazy" src="figures/05_accuracy_vs_macro_f1.png" /></a><figcaption>Chart 05: accuracy vs macro f1</figcaption></figure><h2 id="d6-how-do-we-split-the-data">D6 — How do we split the data? ✅</h2>
 <ul>
 <li><strong>Choice:</strong> the official split. Everything learned (encoders, scalers, rare-category list) is learned
   from <strong>train only</strong>, and the test set is used once at the end.</li>
@@ -137,7 +104,7 @@ This is the detailed version of <code>TEAM-PLAN.md §2</code>. <strong>When a de
   lab artefact we tested), then the connection-count features.</li>
 <li><strong>Learn it:</strong> Lessons 5 and 10.</li>
 </ul>
-<figure class="chart"><a class="zoom" href="figures/13_feature_importance.png"><img alt="Chart 13: feature importance" loading="lazy" src="figures/13_feature_importance.png" /></a><figcaption>Chart 13: feature importance · click to enlarge</figcaption></figure><h2 id="d9-tools">D9 — Tools ✅</h2>
+<figure class="chart"><a href="figures/13_feature_importance.png"><img alt="Chart 13: feature importance" loading="lazy" src="figures/13_feature_importance.png" /></a><figcaption>Chart 13: feature importance</figcaption></figure><h2 id="d9-tools">D9 — Tools ✅</h2>
 <ul>
 <li><strong>Choice:</strong> Python, pandas, scikit-learn, XGBoost, matplotlib; Google Colab plus a shared GitHub repo.</li>
 <li><strong>Why:</strong> free, standard, and everyone gets the same environment.</li>
@@ -160,7 +127,7 @@ This is the detailed version of <code>TEAM-PLAN.md §2</code>. <strong>When a de
 <li><strong>Team guesses (for the record):</strong> <em>(add yours here)</em></li>
 <li><strong>Learn it:</strong> Lesson 9.</li>
 </ul>
-<figure class="chart"><a class="zoom" href="figures/08_imbalance_experiment.png"><img alt="Chart 08: imbalance experiment" loading="lazy" src="figures/08_imbalance_experiment.png" /></a><figcaption>Chart 08: imbalance experiment · click to enlarge</figcaption></figure><h2 id="d11-xgboosts-settings">D11 — XGBoost's settings ✅</h2>
+<figure class="chart"><a href="figures/08_imbalance_experiment.png"><img alt="Chart 08: imbalance experiment" loading="lazy" src="figures/08_imbalance_experiment.png" /></a><figcaption>Chart 08: imbalance experiment</figcaption></figure><h2 id="d11-xgboosts-settings">D11 — XGBoost's settings ✅</h2>
 <ul>
 <li><strong>Choice:</strong> the random-search winner (600 trees, depth 6, learning rate 0.03, min_child_weight 3,
   subsample 0.85), chosen by cross-validation out of 16 settings.</li>
@@ -184,13 +151,8 @@ This is the detailed version of <code>TEAM-PLAN.md §2</code>. <strong>When a de
 <p class="qa-q"><strong>Q (2026-11-27, Claude, an expected question) [D1]:</strong> What if the supervisor insists on CIC-IDS2017?</p>
 <p class="qa-a"><strong>A:</strong> That's fine. The pipeline is the same, only the loader changes, and the corrected CIC-IDS2017 is
 already downloaded. We'd mention its known label problems and that we use the corrected version.</p>
-<button class="mark-read" type="button" data-page="08-decisions.html">Mark this lesson as read</button>
-<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="07-reading-our-results.html"><small>Previous</small>Reading our results</a><a class="next" href="09-the-imbalance-experiment.html"><small>Next</small>The rare-class experiment</a></nav>
-  </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#d1-which-dataset">D1 — Which dataset? ✅🟡</a></li><li><a href="#d2-a-second-dataset">D2 — A second dataset? ✅</a></li><li><a href="#d3-what-kind-of-task">D3 — What kind of task? ✅</a></li><li><a href="#d4-which-models">D4 — Which models? ✅</a></li><li><a href="#d5-how-do-we-measure">D5 — How do we measure? ✅🟡</a></li><li><a href="#d6-how-do-we-split-the-data">D6 — How do we split the data? ✅</a></li><li><a href="#d7-how-do-we-handle-rare-classes-replaced-by-the-d10-result">D7 — How do we handle rare classes? ✅ (replaced by the D10 result)</a></li><li><a href="#d8-which-features-do-we-keep-team-confirm-top30-vs-top20-see-below">D8 — Which features do we keep? ✅ (team: confirm top30 vs top20, see below)</a></li><li><a href="#d9-tools">D9 — Tools ✅</a></li><li><a href="#d10-which-imbalance-method-wins">D10 — Which imbalance method wins? ✅</a></li><li><a href="#d11-xgboosts-settings">D11 — XGBoost's settings ✅</a></li><li><a href="#decisions-already-settled-by-experiment">Decisions already settled by experiment</a></li><li><a href="#questions-answers">Questions &amp; answers</a></li></ol></nav>
-</div>
+<nav class="pager"><a href="07-reading-our-results.html">← Reading our results</a><a href="09-the-imbalance-experiment.html">The rare-class experiment →</a></nav>
 </main>
-<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
 <script src="app.js"></script>
 </body>
 </html>

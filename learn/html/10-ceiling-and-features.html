@@ -3,48 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The ceiling and feature selection (D8) · Learn ML-IDS</title>
+<title>The ceiling and feature selection (D8)</title>
 <meta name="description" content="The best score any model could reach, where our errors come from, and which features we kept">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#content">Skip to the lesson</a>
-<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
-<aside id="sidebar" class="sidebar">
-  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
-  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
-  <ol class="lessons">
-<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="04-preparing-the-data.html" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="06-measuring-a-model.html" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="07-reading-our-results.html" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="08-decisions.html" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="10-ceiling-and-features.html" class="current" aria-current="page" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="12-tuning.html" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="13-final-evaluation.html" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="14-cicids2017.html" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="15-report-and-defense.html" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
-  </ol>
-  <button class="theme" type="button">Switch light / dark</button>
-</aside>
-<main id="content">
-<header class="lesson-head">
-  <p class="kicker">Lesson 10 · 30 min<span class="chip">D8</span></p>
-  <h1>The ceiling and feature selection (D8)</h1>
-  <p class="outcome">After this you can explain: The best score any model could reach, where our errors come from, and which features we kept</p>
-</header>
-<div class="lesson-grid">
-  <article class="prose">
+<main>
+<nav class="top"><a href="index.html">All lessons</a><span>Lesson 10 of 15</span></nav>
+<h1>The ceiling and feature selection (D8)</h1>
 
 <p><strong>Goal:</strong> know the best score <em>any</em> model could reach on our data, where our remaining errors come from,
 and how we chose which features to keep.
@@ -146,7 +113,7 @@ test rows are identical to rows of a different class. We're at 0.535."</em></p>
 </tbody>
 </table>
 <p>Chart: <code>figures/11_ceiling_per_class.png</code>.</p>
-<figure class="chart"><a class="zoom" href="figures/11_ceiling_per_class.png"><img alt="Chart 11: ceiling per class" loading="lazy" src="figures/11_ceiling_per_class.png" /></a><figcaption>Chart 11: ceiling per class · click to enlarge</figcaption></figure><p><strong>Two lessons from this:</strong>
+<figure class="chart"><a href="figures/11_ceiling_per_class.png"><img alt="Chart 11: ceiling per class" loading="lazy" src="figures/11_ceiling_per_class.png" /></a><figcaption>Chart 11: ceiling per class</figcaption></figure><p><strong>Two lessons from this:</strong>
 1. <strong>Stop trying to fix Analysis and Backdoor.</strong> Most of their rows are identical to Exploits or DoS rows.
    It's the dataset's limit, not ours.
 2. <strong>We corrected ourselves.</strong> Lesson 7 said some Normal → Fuzzers errors "can't be avoided". The
@@ -207,7 +174,7 @@ less chance of leaning on a lab giveaway.</p>
 <p><strong>The rule (fixed before running):</strong> pick the smallest set within 0.01 of the best CV score.
 → <strong>top 30.</strong> Same score as all 42, with 12 fewer features.</p>
 <p>Chart: <code>figures/12_feature_selection.png</code>.</p>
-<figure class="chart"><a class="zoom" href="figures/12_feature_selection.png"><img alt="Chart 12: feature selection" loading="lazy" src="figures/12_feature_selection.png" /></a><figcaption>Chart 12: feature selection · click to enlarge</figcaption></figure><h2 id="104-why-each-result-happened">10.4 Why each result happened</h2>
+<figure class="chart"><a href="figures/12_feature_selection.png"><img alt="Chart 12: feature selection" loading="lazy" src="figures/12_feature_selection.png" /></a><figcaption>Chart 12: feature selection</figcaption></figure><h2 id="104-why-each-result-happened">10.4 Why each result happened</h2>
 <p><strong>Why "remove near-copies" was the worst.</strong> Two columns can be 95% correlated <em>overall</em> and still differ in
 the few cases that matter. Packets and bytes usually rise together, but an attack sending a few huge packets
 breaks that pattern. Trees use exactly those exceptions. Correlation alone isn't a reason to drop a column.</p>
@@ -221,7 +188,7 @@ scored 0.637 that way and 0.594 when grouped fairly. We fixed it, re-ran everyth
 and admitting your own leakage is a strong point in a defense.</p>
 <h2 id="105-what-the-model-looks-at">10.5 What the model looks at</h2>
 <p>Chart: <code>figures/13_feature_importance.png</code>. Two things stand out:</p>
-<figure class="chart"><a class="zoom" href="figures/13_feature_importance.png"><img alt="Chart 13: feature importance" loading="lazy" src="figures/13_feature_importance.png" /></a><figcaption>Chart 13: feature importance · click to enlarge</figcaption></figure><ol>
+<figure class="chart"><a href="figures/13_feature_importance.png"><img alt="Chart 13: feature importance" loading="lazy" src="figures/13_feature_importance.png" /></a><figcaption>Chart 13: feature importance</figcaption></figure><ol>
 <li><strong>The 3 TTL features carry about 41% of the decisions</strong> (<code>sttl</code> alone 34%). Yet removing them costs only
    about 0.01. Both are true because <strong>the same information is also elsewhere</strong>: with TTL available the
    model takes the quickest signal, and without it the connection counts, service and byte sizes give nearly
@@ -251,13 +218,8 @@ cheating?</p>
 <p class="qa-a"><strong>A:</strong> It would be if it were our model. It isn't a model. It's a measuring stick, like asking "what would a
 perfect student score on this exam, given that some questions have two correct-looking answers?" We never
 use it to make predictions or choices. We only compare our real model against it.</p>
-<button class="mark-read" type="button" data-page="10-ceiling-and-features.html">Mark this lesson as read</button>
-<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="09-the-imbalance-experiment.html"><small>Previous</small>The rare-class experiment</a><a class="next" href="11-reading-our-code.html"><small>Next</small>Reading our code</a></nav>
-  </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#101-the-ceiling-why-100-is-impossible">10.1 The ceiling: why 100% is impossible</a></li><li><a href="#102-where-the-room-is-class-by-class">10.2 Where the room is, class by class</a></li><li><a href="#103-feature-selection-do-we-need-all-42">10.3 Feature selection: do we need all 42?</a></li><li><a href="#104-why-each-result-happened">10.4 Why each result happened</a></li><li><a href="#105-what-the-model-looks-at">10.5 What the model looks at</a></li><li><a href="#check-yourself">Check yourself</a></li><li><a href="#questions-answers">Questions &amp; answers</a></li></ol></nav>
-</div>
+<nav class="pager"><a href="09-the-imbalance-experiment.html">← The rare-class experiment</a><a href="11-reading-our-code.html">Reading our code →</a></nav>
 </main>
-<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
 <script src="app.js"></script>
 </body>
 </html>

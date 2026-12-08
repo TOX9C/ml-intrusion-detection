@@ -120,10 +120,10 @@ class _Enhance(Treeprocessor):
 
 def _figure(name: str) -> ET.Element:
     fig = ET.Element("figure", {"class": "chart"})
-    link = ET.SubElement(fig, "a", {"href": f"figures/{name}", "class": "zoom"})
+    link = ET.SubElement(fig, "a", {"href": f"figures/{name}"})
     ET.SubElement(link, "img", {"src": f"figures/{name}", "alt": _caption(name), "loading": "lazy"})
     cap = ET.SubElement(fig, "figcaption")
-    cap.text = f"{_caption(name)} · click to enlarge"
+    cap.text = _caption(name)
     return fig
 
 
@@ -186,45 +186,25 @@ def strip_title(text: str) -> tuple[str, str]:
     return title, "\n".join(rest)
 
 
-def nav_html(pages: list[Page], current: str) -> str:
-    items = []
-    for p in pages:
-        cls = ' class="current" aria-current="page"' if p.href == current else ""
-        num = p.number or "Aa"
-        items.append(f'<li><a href="{p.href}"{cls} data-page="{p.href}"><span class="n">{num}</span>'
-                     f'<span class="t">{html.escape(p.title)}</span><span class="dot" aria-hidden="true"></span></a></li>')
-    return "\n".join(items)
+FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400"
+         "&family=IBM+Plex+Mono&display=swap")
 
 
-def shell(*, title: str, pages: list[Page], current: str, main: str, description: str) -> str:
+def shell(*, title: str, main: str, description: str) -> str:
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} · Learn ML-IDS</title>
+<title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="style.css">
-<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
 <body>
-<a class="skip" href="#content">Skip to the lesson</a>
-<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
-<aside id="sidebar" class="sidebar">
-  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
-  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
-  <ol class="lessons">
-{nav_html(pages, current)}
-  </ol>
-  <button class="theme" type="button">Switch light / dark</button>
-</aside>
-<main id="content">
+<main>
 {main}
 </main>
-<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
 <script src="app.js"></script>
 </body>
 </html>
@@ -235,78 +215,43 @@ def lesson_page(page: Page, pages: list[Page]) -> str:
     title, text = strip_title((LEARN / page.source).read_text())
     if page.source == "glossary.md":
         text = _link_glossary_lessons(text, pages)
-    body, toc, _ = render(_split_qa(text), pages)
+    body, _, _ = render(_split_qa(text), pages)
     i = pages.index(page)
     prev_p, next_p = (pages[i - 1] if i else None), (pages[i + 1] if i + 1 < len(pages) else None)
-    meta = []
-    if page.number:
-        meta.append(f"Lesson {int(page.number)}")
-    if page.time:
-        meta.append(page.time)
-    chips = "".join(f'<span class="chip">{html.escape(d.strip())}</span>'
-                    for d in re.split(r",\s*", page.decisions) if d.strip())
-    toc_html = "".join(f'<li><a href="#{i_}">{n}</a></li>' for i_, n in toc)  # names arrive escaped
-    search = ('<label class="filter"><span>Find a word</span><input type="search" placeholder="e.g. recall" '
-              'data-filter="table"></label>') if page.source == "glossary.md" else ""
-    pager = '<nav class="pager" aria-label="Previous and next lesson">'
-    pager += (f'<a class="prev" href="{prev_p.href}"><small>Previous</small>{html.escape(prev_p.title)}</a>'
-              if prev_p else '<a class="prev" href="index.html"><small>Back to</small>All lessons</a>')
-    pager += (f'<a class="next" href="{next_p.href}"><small>Next</small>{html.escape(next_p.title)}</a>'
-              if next_p else "<span></span>")
-    pager += "</nav>"
-    read_btn = (f'<button class="mark-read" type="button" data-page="{page.href}">Mark this lesson as read</button>'
-                if page.number else "")
-    main = f"""<header class="lesson-head">
-  <p class="kicker">{" · ".join(meta) or "Reference"}{chips}</p>
-  <h1>{html.escape(title)}</h1>
-  <p class="outcome">After this you can explain: {html.escape(page.outcome)}</p>
-</header>
-<div class="lesson-grid">
-  <article class="prose">
+    lessons = sum(1 for p in pages if p.number)
+    where = f"Lesson {int(page.number)} of {lessons}" if page.number else "Reference"
+    search = ('<input class="filter" type="search" placeholder="Find a word" aria-label="Find a word">'
+              if page.source == "glossary.md" else "")
+    prev_link = f'<a href="{prev_p.href}">← {html.escape(prev_p.title)}</a>' if prev_p else "<span></span>"
+    next_link = f'<a href="{next_p.href}">{html.escape(next_p.title)} →</a>' if next_p else "<span></span>"
+    main = f"""<nav class="top"><a href="index.html">All lessons</a><span>{where}</span></nav>
+<h1>{html.escape(title)}</h1>
 {search}
 {body}
-{read_btn}
-{pager}
-  </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><ol>{toc_html}</ol></nav>
-</div>"""
-    return shell(title=title, pages=pages, current=page.href, main=main, description=page.outcome)
+<nav class="pager">{prev_link}{next_link}</nav>"""
+    return shell(title=title, main=main, description=page.outcome)
+
+
+def _inline_code(text: str) -> str:
+    return re.sub(r"`(.+?)`", r"<code>\1</code>", html.escape(text))
 
 
 def index_page(pages: list[Page]) -> str:
     readme = (LEARN / "README.md").read_text()
-    after_table = readme.split("## How to use these files", 1)[1]
-    guide, _, _ = render(_split_qa("## How to use these files" + after_table), pages)
-    cards = []
-    for p in pages:
-        chips = "".join(f'<span class="chip">{html.escape(d.strip())}</span>'
-                        for d in re.split(r",\s*", p.decisions) if d.strip())
-        cards.append(f"""<li><a class="card" href="{p.href}" data-page="{p.href}">
-  <span class="card-n">{p.number or "Aa"}</span>
-  <span class="card-body"><strong>{html.escape(p.title)}</strong><span>{html.escape(p.outcome)}</span>
-  <span class="card-meta">{html.escape(p.time)}{chips}</span></span>
-  <span class="card-done" aria-hidden="true">read</span>
-</a></li>""")
-    main = f"""<header class="hero">
-  <p class="kicker">Graduation project · Machine Learning-Based Intrusion Detection</p>
-  <h1>Learn the whole project, <em>from zero.</em></h1>
-  <p class="outcome">15 short lessons, read in order. Each one builds on the one before it and ends with
-  questions to check yourself, then the questions the team has actually asked.</p>
-  <div class="hero-stats">
-    <div><b>0.531</b><span>final macro-F1 on UNSW-NB15</span></div>
-    <div><b>0.765</b><span>the best any model could reach</span></div>
-    <div><b>99.2%</b><span>of attacks raise an alarm</span></div>
-    <div><b>0.996</b><span>same recipe on CIC-IDS2017</span></div>
-  </div>
-  <a class="start" href="{pages[0].href}" data-continue>Start with lesson 1 →</a>
-</header>
-<ol class="cards">
-{"".join(cards)}
+    guide, _, _ = render("## How to use these files" + readme.split("## How to use these files", 1)[1], pages)
+    rows = "\n".join(
+        f'<li><a href="{p.href}"><span class="n">{p.number or "—"}</span>'
+        f'<span class="t">{html.escape(p.title)}</span><span class="m">{html.escape(p.time)}</span></a>'
+        f'<p>{_inline_code(p.outcome)}</p></li>'
+        for p in pages)
+    main = f"""<h1>Learn the project from zero</h1>
+<p class="lead">Machine-learning intrusion detection, explained in 15 lessons. Read them in order.
+Each one ends with questions to check yourself and the questions the team has asked.</p>
+<ol class="index">
+{rows}
 </ol>
-<article class="prose guide">
-{guide}
-</article>"""
-    return shell(title="All lessons", pages=pages, current="index.html", main=main,
+{guide}"""
+    return shell(title="Learn the project", main=main,
                  description="Lessons that teach the ML intrusion-detection project from zero.")
 
 

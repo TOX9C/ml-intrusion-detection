@@ -3,48 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reading our results · Learn ML-IDS</title>
+<title>Reading our results</title>
 <meta name="description" content="Why each score is high or low">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#content">Skip to the lesson</a>
-<button class="menu" aria-controls="sidebar" aria-expanded="false">Lessons</button>
-<aside id="sidebar" class="sidebar">
-  <a class="brand" href="index.html"><span class="brand-mark">IDS</span><span>Learn the project<br><small>from zero</small></span></a>
-  <div class="progress" aria-live="polite"><div class="bar"><i></i></div><span class="label">0 of 15 read</span></div>
-  <ol class="lessons">
-<li><a href="01-networks-and-attacks.html" data-page="01-networks-and-attacks.html"><span class="n">01</span><span class="t">Networks and attacks</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="02-what-is-machine-learning.html" data-page="02-what-is-machine-learning.html"><span class="n">02</span><span class="t">What machine learning is</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="03-the-dataset.html" data-page="03-the-dataset.html"><span class="n">03</span><span class="t">Our dataset: UNSW-NB15</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="04-preparing-the-data.html" data-page="04-preparing-the-data.html"><span class="n">04</span><span class="t">Preparing the data</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="05-the-models.html" data-page="05-the-models.html"><span class="n">05</span><span class="t">The models</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="06-measuring-a-model.html" data-page="06-measuring-a-model.html"><span class="n">06</span><span class="t">Measuring a model</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="07-reading-our-results.html" class="current" aria-current="page" data-page="07-reading-our-results.html"><span class="n">07</span><span class="t">Reading our results</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="08-decisions.html" data-page="08-decisions.html"><span class="n">08</span><span class="t">All decisions, one card each</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="09-the-imbalance-experiment.html" data-page="09-the-imbalance-experiment.html"><span class="n">09</span><span class="t">The rare-class experiment</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="10-ceiling-and-features.html" data-page="10-ceiling-and-features.html"><span class="n">10</span><span class="t">The ceiling and feature selection</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="11-reading-our-code.html" data-page="11-reading-our-code.html"><span class="n">11</span><span class="t">Reading our code</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="12-tuning.html" data-page="12-tuning.html"><span class="n">12</span><span class="t">Tuning the model&#x27;s settings</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="13-final-evaluation.html" data-page="13-final-evaluation.html"><span class="n">13</span><span class="t">The final model, evaluated and explained</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="14-cicids2017.html" data-page="14-cicids2017.html"><span class="n">14</span><span class="t">Second dataset: CIC-IDS2017</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="15-report-and-defense.html" data-page="15-report-and-defense.html"><span class="n">15</span><span class="t">The report, the meeting and the defense</span><span class="dot" aria-hidden="true"></span></a></li>
-<li><a href="glossary.html" data-page="glossary.html"><span class="n">Aa</span><span class="t">Glossary</span><span class="dot" aria-hidden="true"></span></a></li>
-  </ol>
-  <button class="theme" type="button">Switch light / dark</button>
-</aside>
-<main id="content">
-<header class="lesson-head">
-  <p class="kicker">Lesson 7 · 30 min</p>
-  <h1>Reading our results</h1>
-  <p class="outcome">After this you can explain: Why each score is high or low</p>
-</header>
-<div class="lesson-grid">
-  <article class="prose">
+<main>
+<nav class="top"><a href="index.html">All lessons</a><span>Lesson 7 of 15</span></nav>
+<h1>Reading our results</h1>
 
 <p><strong>Goal:</strong> be able to explain <em>why</em> every score is what it is. This is what the supervisor will dig into.
 Notebook: <code>04_baselines.ipynb</code>. Results: <code>ml-ids/results/baselines.csv</code>, <code>baselines_per_class_f1.csv</code>.</p>
@@ -106,7 +73,7 @@ multi-class but a <em>right</em> one in binary, because both are attacks.</p>
 </ul>
 <p>If we picked models by accuracy, we'd choose the tree and get worse attack detection. That's the reason for D5.</p>
 <p>Chart: <code>figures/05_accuracy_vs_macro_f1.png</code>.</p>
-<figure class="chart"><a class="zoom" href="figures/05_accuracy_vs_macro_f1.png"><img alt="Chart 05: accuracy vs macro f1" loading="lazy" src="figures/05_accuracy_vs_macro_f1.png" /></a><figcaption>Chart 05: accuracy vs macro f1 · click to enlarge</figcaption></figure><h2 id="74-why-logistic-regression-is-last">7.4 Why Logistic Regression is last</h2>
+<figure class="chart"><a href="figures/05_accuracy_vs_macro_f1.png"><img alt="Chart 05: accuracy vs macro f1" loading="lazy" src="figures/05_accuracy_vs_macro_f1.png" /></a><figcaption>Chart 05: accuracy vs macro f1</figcaption></figure><h2 id="74-why-logistic-regression-is-last">7.4 Why Logistic Regression is last</h2>
 <p>It can only draw straight boundaries (Lesson 5). It does fine on binary (0.86), where a roughly straight
 "attack vs normal" split exists, but collapses on multi-class (0.36), where telling families apart needs
 combinations of features. The jump to the trees is our evidence that the problem is non-linear.</p>
@@ -198,7 +165,7 @@ measured it: in the <em>test</em> set only 5 normal rows are identical to rows o
 Normal → Fuzzers false alarms are <strong>learnable</strong>. A better model could reduce them. See Lesson 10.</p>
 </blockquote>
 <p>Chart: <code>figures/06_per_class_f1_random_forest.png</code>.</p>
-<figure class="chart"><a class="zoom" href="figures/06_per_class_f1_random_forest.png"><img alt="Chart 06: per class f1 random forest" loading="lazy" src="figures/06_per_class_f1_random_forest.png" /></a><figcaption>Chart 06: per class f1 random forest · click to enlarge</figcaption></figure><h2 id="76-two-experiments-that-answer-are-you-sure">7.6 Two experiments that answer "are you sure?"</h2>
+<figure class="chart"><a href="figures/06_per_class_f1_random_forest.png"><img alt="Chart 06: per class f1 random forest" loading="lazy" src="figures/06_per_class_f1_random_forest.png" /></a><figcaption>Chart 06: per class f1 random forest</figcaption></figure><h2 id="76-two-experiments-that-answer-are-you-sure">7.6 Two experiments that answer "are you sure?"</h2>
 <p><strong>1. Do the duplicates matter?</strong> We trained on both training sets:</p>
 <table>
 <thead>
@@ -280,13 +247,8 @@ that mean in plain words?</p>
 <p class="qa-a"><strong>A:</strong> When the model says "this is normal", it's almost always right (0.99). But it only says "normal"
 for 63% of the truly normal flows. The other 37% get flagged as some attack. So the system is cautious: it
 rarely lets an attack through labeled as normal, but it raises a lot of false alarms.</p>
-<button class="mark-read" type="button" data-page="07-reading-our-results.html">Mark this lesson as read</button>
-<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="06-measuring-a-model.html"><small>Previous</small>Measuring a model</a><a class="next" href="08-decisions.html"><small>Next</small>All decisions, one card each</a></nav>
-  </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#71-the-main-table-official-test-set-trained-on-all-rows">7.1 The main table (official test set, trained on all rows)</a></li><li><a href="#72-why-binary-089-is-so-much-higher-than-multi-class-051">7.2 Why binary (0.89) is so much higher than multi-class (0.51)</a></li><li><a href="#73-why-the-decision-tree-has-higher-accuracy-but-lower-macro-f1">7.3 Why the Decision Tree has higher accuracy but lower macro-F1</a></li><li><a href="#74-why-logistic-regression-is-last">7.4 Why Logistic Regression is last</a></li><li><a href="#75-per-class-whos-easy-whos-hard-random-forest">7.5 Per class: who's easy, who's hard (Random Forest)</a></li><li><a href="#76-two-experiments-that-answer-are-you-sure">7.6 Two experiments that answer "are you sure?"</a></li><li><a href="#77-is-051-good">7.7 Is 0.51 good?</a></li><li><a href="#78-what-this-suggested-for-the-next-steps">7.8 What this suggested for the next steps</a></li><li><a href="#check-yourself">Check yourself</a></li><li><a href="#questions-answers">Questions &amp; answers</a></li></ol></nav>
-</div>
+<nav class="pager"><a href="06-measuring-a-model.html">← Measuring a model</a><a href="08-decisions.html">All decisions, one card each →</a></nav>
 </main>
-<dialog class="lightbox"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
 <script src="app.js"></script>
 </body>
 </html>
