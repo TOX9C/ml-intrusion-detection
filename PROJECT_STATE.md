@@ -80,3 +80,11 @@ START-HERE.md (written 2026-10-26) is the entry point — user had zero context;
 - Lessons 11–15 added (code, tuning, final, CIC, report+defense). Report draft report/REPORT.md + .docx
   (python report/build.py). Slide deck (15 slides): https://claude.ai/artifact/5arPKKT3RyK4f9HikCi23A
 - Not done (needs the team): names/university placeholders, rewriting the report in own words, git commit/push.
+
+## 2026-12-22 — supervisor meeting tomorrow, conference ahead
+- Conference in about 20 days or less, two rounds: judges give points and requested changes after round one.
+- Learning site rewritten: short visual lessons in `learn/lessons/*.html`, built by `learn/build_site.py` into
+  self-contained files in `learn/html/`. The `.md` lessons stay as the long version.
+- Comparison with published work corrected: on the official split, Saini 2026 = 0.448 and Divekar 2018 = ~0.526
+  (averaged by us), ours 0.531. On the pooled random split of Mezher 2026 (`src/pooled.py`): ours 0.619, theirs 0.592. Claim "comparable to the best found", not "best".
+- XGBoost stopped loading on the Mac because Homebrew's `libomp` is gone. Fix: `brew install libomp`.

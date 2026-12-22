@@ -121,7 +121,9 @@ and XGBoost at 99.6% multi-class accuracy on CIC-IDS2017 (Banadaki, 2020). Where
 the picture changes: Banadaki's 99.6%-accuracy model has a macro-F1 of 0.878, and Hussein & Répás (2025)
 report weighted-F1 0.98 next to macro-F1 0.86. On UNSW-NB15 with all ten classes, Random Forest reaches about
 0.74 macro-F1 on random subsamples (PeerJ CS, 2021). A 2026 MSc dissertation using the official split reports
-a Random Forest macro-F1 of 0.448 (Saini, 2026).
+a Random Forest macro-F1 of 0.448 (Saini, 2026), trained on a 60,000-row sample. Divekar et al. (2018) use the
+same official split and publish per-class F1 scores. Averaging them gives a macro-F1 of about 0.47 for Random
+Forest, 0.50 for a Decision Tree, and 0.53 for Random Forest with SMOTE, their best.
 
 **Dataset flaws.** Engelen, Rimmer & Joosen (2021) showed that CIC-IDS2017's flow extractor terminates TCP
 flows incorrectly, producing about 25% meaningless "appendix" flows, that labels rely on inaccurate time
@@ -263,7 +265,8 @@ a side effect of balanced class weights.
 
 Both models rank the strategies identically: square-root > balanced > SMOTE > none. Accuracy runs the other way.
 No weighting gives the highest accuracy and the lowest macro-F1. Square-root weights stopped the Backdoor
-over-prediction, raising DoS F1 from 0.25 to 0.35 and Analysis F1 from 0.01 to 0.12. SMOTE never helped,
+over-prediction, raising DoS F1 from 0.25 to 0.35 and Analysis F1 from 0.01 to 0.12. SMOTE never beat
+class weights,
 consistent with Wolff et al. (2024). Cross-validation scores are about 0.1 above test scores because of the
 train/test distribution shift. The rankings largely agree.
 
@@ -387,7 +390,15 @@ test set.
 
 **Honest numbers against the literature.** Our UNSW-NB15 macro-F1 (0.531) is lower than the 74–99% figures common
 in the literature. Those figures typically come from random subsamples, resampling before splitting, or
-accuracy alone. It is above the 0.448 reported on the same official split (Saini, 2026).
+accuracy alone. On the same official split it is above the 0.448 of Saini (2026) and level
+with the best result we found, about 0.526 (Divekar et al., 2018, averaged by us from their rounded per-class
+table). We therefore claim a comparable score, not a new record.
+
+**Direct comparison on another protocol.** Mezher et al. (2026) pool the official files and re-split them 80/20 at
+random (stratified, seed 42). Under that easier protocol our final recipe, not re-tuned, reaches macro-F1 0.619
+against their 0.592 (their 95% interval is 0.576–0.605), with lower accuracy (0.810 against 0.834). Our settings
+were chosen on the official training file, part of which falls in this test split, so we report this only as a
+comparison with that paper (`src/pooled.py`).
 
 **Shortcuts.** Both datasets carry lab artefacts: TTL in UNSW-NB15, and destination ports and tool-specific
 timing in CIC-IDS2017. Our models use them when available. The removal experiments show they are *convenient
@@ -431,6 +442,7 @@ what the model relies on (behavioural features plus a TTL artefact).
 - Banadaki, Y. M. (2020). Evaluating the performance of machine learning algorithms for network intrusion detection systems in IoT infrastructure. *J. Advanced Computer Science & Technology*, 9(1).
 - Breiman, L. (2001). Random Forests. *Machine Learning*, 45(1), 5–32.
 - Chen, T. & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. *KDD*.
+- Divekar, A. et al. (2018). Benchmarking datasets for Anomaly-based Network Intrusion Detection: KDD CUP 99 alternatives. arXiv:1811.05372.
 - Engelen, G., Rimmer, V. & Joosen, W. (2021). Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study. *IEEE SPW*. doi:10.1109/SPW53761.2021.00009
 - Frontiers in Computer Science (2024). Survey of ML-based intrusion detection (41% of studies on outdated datasets). doi:10.3389/fcomp.2024.1387354
 - Grinsztajn, L., Oyallon, E. & Varoquaux, G. (2022). Why do tree-based models still outperform deep learning on typical tabular data? *NeurIPS Datasets & Benchmarks*.
@@ -439,6 +451,7 @@ what the model relies on (behavioural features plus a TTL artefact).
 - Lanvin, M. et al. (2023). Errors in the CICIDS2017 Dataset and the Significant Differences in Detection Performances It Makes. *CRiSIS 2022, LNCS*. doi:10.1007/978-3-031-31108-6_2
 - Lundberg, S. & Lee, S.-I. (2017). A Unified Approach to Interpreting Model Predictions. *NeurIPS*.
 - Manneh, et al. (2024). Random Forest vs SVM on UNSW-NB15. *ICR 2024, LNNS 1058*.
+- Mezher, A. E., Tayyeh, H. K., AbdulRazzaq, A. A. & AL-Jumaili, A. S. A. (2026). Reproducible Multiclass Intrusion Detection on UNSW-NB15 Using XGBoost: A Leakage-Safe Pipeline with χ² Feature-Selection Ablations. *IJSSE*. doi:10.18280/ijsse.160714
 - Moustafa, N. & Slay, J. (2015). UNSW-NB15: a comprehensive data set for network intrusion detection systems. *MilCIS*. doi:10.1109/MilCIS.2015.7348942
 - Moustafa, N. & Slay, J. (2016). The evaluation of Network Anomaly Detection Systems: Statistical analysis of the UNSW-NB15 data set and the comparison with the KDD99 data set. *Information Security Journal*. doi:10.1080/19393555.2015.1125974
 - PeerJ Computer Science (2021). Network intrusion detection using oversampling technique and machine learning algorithms. 7:e820.

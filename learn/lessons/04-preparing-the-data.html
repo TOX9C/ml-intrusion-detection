@@ -1,0 +1,39 @@
+<h1>Cleaning the data</h1>
+<p class="lead">We looked for anything that would let the model cheat, before training anything.</p>
+
+<h2>What we found</h2>
+<h3>The row number gave away the answer</h3>
+<p>The file is sorted by attack type, so the <code>id</code> column reveals the label. We deleted it.</p>
+<h3>39% of training rows are exact copies</h3>
+<p>We trained with and without them. The score was the same (0.512 and 0.511), so we kept them, like other papers do.</p>
+<h3>Some rows contradict each other</h3>
+<p>About 17% of training rows have the same numbers as another row with a <b>different label</b>. No model can get all of those right. Lesson 10 measures how much this costs.</p>
+<h3>One column looks like a lab accident</h3>
+<p><code>sttl</code> is a counter that depends on which machine sent the packet. In this lab, attack machines and normal machines have different values. In real life they would not. We kept it, then checked how much the model needs it.</p>
+
+<h2>Do we need that column?</h2>
+<p class="key">Score with and without it (Random Forest, ten types)</p>
+<bars max="1">
+With it | 0.512 | best
+Without it | 0.499
+</bars>
+<p>Only a small drop. The model likes the shortcut but does not depend on it.</p>
+
+<h2>The golden rule</h2>
+<svg viewBox="0 0 640 150" role="img" aria-label="Training data teaches the cleaning rules and the model. The test data only has them applied to it.">
+  <rect x="0" y="10" width="150" height="50" rx="10" fill="#20303c"/><text x="75" y="41" text-anchor="middle">Training data</text>
+  <path d="M155 35h70" stroke="#c3d0d9" stroke-width="2"/><path d="M235 35l-12-7v14z" fill="#c3d0d9"/><text x="192" y="25" text-anchor="middle" class="soft">learn</text>
+  <rect x="240" y="10" width="190" height="50" rx="10" fill="#20303c"/><text x="335" y="41" text-anchor="middle">Cleaning + model</text>
+  <path d="M335 65v35" stroke="#c3d0d9" stroke-width="2"/><path d="M335 110l-7-12h14z" fill="#c3d0d9"/><text x="350" y="92" class="soft">only apply</text>
+  <rect x="240" y="112" width="190" height="38" rx="10" fill="none" stroke="#5d7485" stroke-width="2"/><text x="335" y="136" text-anchor="middle">Test data</text>
+</svg>
+<p>Anything that learns from data learns from the training file only. In our code, cleaning and model are locked together in a <b>pipeline</b>, so this cannot go wrong by accident.</p>
+
+<say>We checked the data for leaks first. We removed the row number, tested the duplicates, and tested a suspicious lab column called TTL.</say>
+
+<h2>Check yourself</h2>
+<ask>
+Why is keeping the row number cheating? | The file is sorted by attack type, so the row number tells you the answer.
+Why not delete the duplicates? | We tested it and nothing changed. Keeping them keeps us comparable with other papers.
+10% of the test rows also appear in training. Does that help us? | No. The model scores lower on those rows (0.40) than on new ones (0.55), because many of them are the contradicting ones.
+</ask>

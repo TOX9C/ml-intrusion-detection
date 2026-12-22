@@ -1,0 +1,42 @@
+<h1>Presenting it</h1>
+<p class="lead">One story in eight steps, and calm answers to the hard questions.</p>
+
+<h2>The story</h2>
+<ol>
+<li>Hand-written rules miss changed attacks, so we learn from examples.</li>
+<li>We used UNSW-NB15 and checked it for problems first.</li>
+<li>Accuracy lies here, so we used macro-F1.</li>
+<li>We compared four algorithms. XGBoost won.</li>
+<li>Square-root weights helped the rare attacks the most.</li>
+<li>The best possible score is 0.765. We reach 0.531.</li>
+<li>It catches 99% of attacks, with too many false alarms (35%).</li>
+<li>On a second dataset it scores 0.996, but it misses attacks it never studied.</li>
+</ol>
+
+<h2>Who says what</h2>
+<table><thead><tr><th>Person</th><th>Steps</th><th>Lessons to know well</th></tr></thead><tbody>
+<tr><td>One</td><td>1 to 3: the problem, the data, the score</td><td>1, 2, 3, 4, 6</td></tr>
+<tr><td>Two</td><td>4 to 6: the models and experiments</td><td>5, 7, 9, 10, 12</td></tr>
+<tr><td>Three</td><td>7 and 8: results, limits, what's next</td><td>8, 11, 13, 14</td></tr>
+</tbody></table>
+<p>Everyone should be able to answer the questions below. Judges can ask anyone.</p>
+
+<h2>Hard questions</h2>
+<ask>
+Other papers get 99%. Why do you get 53%? | They are different measurements. 99% is usually accuracy, often on easier data or a random split. Ours is macro-F1 on the official test, where the best possible is 0.765. On CIC-IDS2017 our own method gets 0.996.
+What is new in your work? | We did not invent an algorithm. We measured the best possible score, compared our choices fairly, checked for shortcuts, and tested attacks the model had never seen.
+Did test data leak into training? | We kept them apart. Cleaning and model learn from training data only, and choices were made with cross-validation. The official files do share about 10% identical rows, and our model scores lower on those, so they do not lift our result.
+Is the model just using the TTL column? | It uses it a lot, but does not need it. Without TTL the score drops by about 0.01.
+Why is it so bad at Analysis and Backdoor? | Many of those flows are identical to other attack types. Even a perfect model would get only 0.16 and 0.19 there.
+Would it work in a real company? | Not as it is. It learned from lab traffic, it has too many false alarms, and it misses unknown attacks. It would need local data and an anomaly detector.
+Why not deep learning? | Our data is a table, and tree models usually win on tables. We can add a small neural network as a comparison if you want one.
+Did you use AI to help? | Answer honestly, and say what it helped with. Know your university's rule before the conference.
+</ask>
+
+<h2>Before the conference</h2>
+<ul>
+<li>Everyone can tell the story above without notes.</li>
+<li>Everyone has opened the notebooks and seen them run.</li>
+<li>The report is rewritten in your own words, with your names and references checked.</li>
+<li>You have practised once with a friend playing the judge.</li>
+</ul>

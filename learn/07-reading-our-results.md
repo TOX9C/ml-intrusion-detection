@@ -97,7 +97,9 @@ A small drop only. The model **doesn't depend** on the lab giveaway. Saying "we 
 ## 7.7 Is 0.51 good?
 
 Compared with others on the **same official split**: a 2026 master's thesis reports multi-class macro-F1
-**0.448**. Many papers report 95–99% *accuracy*, but usually with random re-splits (inflated, Lesson 4) or
+**0.448**. A 2018 paper (Divekar et al.) reaches about **0.526** with Random Forest + SMOTE (we averaged their
+per-class table). Our final 0.531 is level with that, so say "comparable to the best we found", not "better
+than everyone". Many papers report 95–99% *accuracy*, but usually with random re-splits (inflated, Lesson 4) or
 accuracy only (misleading, Lesson 6). Our number is lower-looking and **honest**. That's our contribution
 story.
 

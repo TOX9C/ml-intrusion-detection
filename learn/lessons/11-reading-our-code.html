@@ -1,0 +1,32 @@
+<h1>Finding your way in the code</h1>
+<p class="lead">You don't need to write Python. You need to know which file does what.</p>
+
+<h2>Two kinds of files</h2>
+<ul><li><b><code>src/</code></b> does the work. Small files with one job each.</li>
+<li><b><code>notebooks/</code></b> tell the story. They run the code, show the results and explain them.</li></ul>
+
+<h2>"Show me where you do that"</h2>
+<p>All of these are in <code>ml-ids/src/</code>.</p>
+<table><thead><tr><th>If he asks about</th><th>Open</th></tr></thead><tbody>
+<tr><td>Getting the data</td><td><code>data.py</code></td></tr>
+<tr><td>Cleaning</td><td><code>clean.py</code></td></tr>
+<tr><td>The four models, class weights, SMOTE</td><td><code>models.py</code></td></tr>
+<tr><td>Scores, cross-validation, the best possible score</td><td><code>evaluate.py</code></td></tr>
+<tr><td>Choosing the 30 features</td><td><code>features.py</code></td></tr>
+<tr><td>The rare-attack experiment</td><td><code>d10.py</code></td></tr>
+<tr><td>Trying different settings</td><td><code>tuning.py</code></td></tr>
+<tr><td>The second dataset</td><td><code>cicids.py</code></td></tr>
+<tr><td>Comparing with another paper's split</td><td><code>pooled.py</code></td></tr>
+</tbody></table>
+
+<h2>The notebooks, in order</h2>
+<ol><li>Download the data</li><li>Look for problems</li><li>Clean it</li><li>First three models</li><li>Rare attacks and XGBoost</li><li>Best possible score, and features</li><li>Settings</li><li>Final model</li><li>Second dataset</li></ol>
+
+<h2>The one line worth knowing</h2>
+<div class="flow"><code>Pipeline([("prep", prep), ("clf", clf)])</code><p>It glues cleaning (<code>prep</code>) and model (<code>clf</code>) together. Both learn from training data only, so test data cannot leak in by accident.</p></div>
+
+<h2>Check yourself</h2>
+<ask>
+Where are the class weights calculated? | In models.py, in the function class_weight_for.
+How do you know the code works? | We have automatic tests in the tests folder. They check things like the class counts and the scores.
+</ask>

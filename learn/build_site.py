@@ -1,276 +1,176 @@
-"""Turn the lessons in learn/*.md into a small website in learn/html/.
+"""Build the lesson website: learn/lessons/*.html -> learn/html/*.html
 
-The .md files stay the source of truth: Q&A gets added there, then this script is re-run.
+Each file in learn/lessons/ holds only the words and pictures of one lesson. This script adds
+the page around it. Every finished page is ONE self-contained file (style, script and font are
+inside it), so a single lesson can be sent to a teammate and opened offline.
 
-    ml-ids/.venv/bin/python learn/build_site.py      (needs: pip install markdown)
+    ml-ids/.venv/bin/python learn/build_site.py
 
-Then open learn/html/index.html in a browser. No server needed.
+Shortcuts a lesson can use:
+    <bars max="1"> Label | value | kind | limit </bars>   kind: best, normal, attack, or empty.
+                                                          Write value=text to show other text.
+    <dots on="99" kind="attack"></dots>                   100 dots, some filled in
+    <say>...</say>                                        a sentence to say in the meeting
+    <ask> Question | Answer </ask>                        questions with hidden answers, one per line
 """
 
 from __future__ import annotations
 
+import base64
 import html
+import math
 import re
 import shutil
-import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 
 import markdown
-from markdown.extensions import Extension
-from markdown.treeprocessors import Treeprocessor
 
 LEARN = Path(__file__).resolve().parent
-OUT = LEARN / "html"
+LESSONS = LEARN / "lessons"
 ASSETS = LEARN / "site_assets"
-FIGURES = LEARN.parent / "ml-ids" / "figures"
-FIGURE_REF = re.compile(r"^(?:ml-ids/)?figures/([\w.-]+\.png)$")
-LESSON_REF = re.compile(r"\[(\d+(?:,\s*\d+)*)\]\s*$")
+OUT = LEARN / "html"
+WORDS_PER_MINUTE = 130  # slow on purpose: this is study, not skimming
 
 
 @dataclass(frozen=True)
 class Page:
-    number: str  # "05", or "" for the glossary
+    name: str      # "05-the-models"
     title: str
-    source: str  # "05-the-models.md"
-    outcome: str
-    decisions: str
-    time: str
+    summary: str   # the .lead paragraph
+    body: str      # finished html, without the title and summary
+
+    @property
+    def number(self) -> int | None:
+        return int(self.name[:2]) if self.name[:2].isdigit() else None
 
     @property
     def href(self) -> str:
-        return self.source.replace(".md", ".html")
+        return f"{self.name}.html"
+
+    @property
+    def minutes(self) -> int:
+        return max(1, math.ceil(len(re.sub(r"<[^>]+>", " ", self.body).split()) / WORDS_PER_MINUTE))
 
 
-def read_index() -> list[Page]:
-    """The lesson list is the table in learn/README.md, so there is one place to edit it."""
-    row = re.compile(r"^\|\s*([\d—-]+)\s*\|\s*\[(.+?)\]\((.+?\.md)\)\s*\|(.+?)\|(.+?)\|(.+?)\|\s*$")
-    pages = []
-    for line in (LEARN / "README.md").read_text().splitlines():
-        m = row.match(line)
-        if m:
-            num, title, src, outcome, decisions, time = (s.strip() for s in m.groups())
-            pages.append(Page(num.zfill(2) if num.isdigit() else "", title, src, outcome,
-                              decisions if decisions != "—" else "", time))
-    if not pages:
-        raise SystemExit("No lessons found in the table in learn/README.md")
-    return pages
+def _rows(block: str) -> list[list[str]]:
+    return [[cell.strip() for cell in line.split("|")] for line in block.strip().splitlines() if line.strip()]
 
 
-class _Enhance(Treeprocessor):
-    """Embed referenced charts, fix links, and give Q&A and check-yourself blocks their own look."""
-
-    def __init__(self, md, page_hrefs: set[str]):
-        super().__init__(md)
-        self.page_hrefs = page_hrefs
-        self.figures: list[str] = []
-
-    def run(self, root: ET.Element) -> None:
-        self.figures = []
-        self._fix_links(root)
-        self._embed_figures(root)
-        self._style_sections(root)
-
-    def _fix_links(self, root: ET.Element) -> None:
-        for a in root.iter("a"):
-            href = a.get("href", "")
-            if href.startswith(("http", "#", "mailto:")):
-                continue
-            if href == "README.md":
-                a.set("href", "index.html")
-            elif href.endswith(".md") and href.replace(".md", ".html") in self.page_hrefs:
-                a.set("href", href.replace(".md", ".html"))
-            else:  # a file elsewhere in the project, one folder further up from html/
-                a.set("href", "../" + href)
-
-    def _embed_figures(self, root: ET.Element) -> None:
-        for block in list(root):
-            names = []
-            for code in block.iter("code"):
-                m = FIGURE_REF.match((code.text or "").strip())
-                if m and (FIGURES / m.group(1)).exists() and m.group(1) not in self.figures:
-                    names.append(m.group(1))
-            if not names:
-                continue
-            at = list(root).index(block) + 1
-            for name in names:
-                self.figures.append(name)
-                root.insert(at, _figure(name))
-                at += 1
-
-    def _style_sections(self, root: ET.Element) -> None:
-        children = list(root)
-        mode = None
-        for el in children:
-            if el.tag == "h2":
-                title = "".join(el.itertext()).lower()
-                mode = "qa" if title.startswith("questions") and "answers" in title else "check" if "check yourself" in title else None
-                if mode:
-                    el.set("class", f"section-{mode}")
-                continue
-            if mode == "check" and el.tag == "ol":
-                el.set("class", "check-list")
-            if mode == "qa" and el.tag == "p":
-                text = "".join(el.itertext()).lstrip()
-                if text.startswith(("Q (", "Q:")):
-                    el.set("class", "qa-q")
-                elif text.startswith("A:"):
-                    el.set("class", "qa-a")
+def _bars(match: re.Match) -> str:
+    top = float(match[1])
+    items = []
+    for row in _rows(match[2]):
+        label, value, kind, limit = (row + ["", ""])[:4]
+        number, _, shown = value.partition("=")
+        width = 100 * float(number) / top
+        mark = f'<span class="limit" style="left:{100 * float(limit) / top:.1f}%" title="Best possible {limit}"></span>' if limit else ""
+        items.append(f'<li class="{kind}"><span class="label">{label}</span><span class="track">'
+                     f'<span class="fill" style="width:{width:.1f}%"></span>{mark}</span>'
+                     f'<span class="value">{shown or number}</span></li>')
+    return f'<ul class="bars">{"".join(items)}</ul>'
 
 
-def _figure(name: str) -> ET.Element:
-    fig = ET.Element("figure", {"class": "chart"})
-    link = ET.SubElement(fig, "a", {"href": f"figures/{name}"})
-    ET.SubElement(link, "img", {"src": f"figures/{name}", "alt": _caption(name), "loading": "lazy"})
-    cap = ET.SubElement(fig, "figcaption")
-    cap.text = _caption(name)
-    return fig
+def _dots(match: re.Match) -> str:
+    on = int(match[1])
+    dots = '<i class="on"></i>' * on + "<i></i>" * (100 - on)
+    return f'<div class="dots" style="--c:var(--{match[2]})" role="img" aria-label="{on} of 100 dots filled">{dots}</div>'
 
 
-def _caption(name: str) -> str:
-    stem = Path(name).stem
-    num, _, rest = stem.partition("_")
-    return f"Chart {num}: {rest.replace('_', ' ')}"
+def _ask(match: re.Match) -> str:
+    return "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in _rows(match[1]))
 
 
-class Enhance(Extension):
-    def __init__(self, page_hrefs: set[str]):
-        super().__init__()
-        self.processor: _Enhance | None = None
-        self.page_hrefs = page_hrefs
-
-    def extendMarkdown(self, md):
-        self.processor = _Enhance(md, self.page_hrefs)
-        md.treeprocessors.register(self.processor, "enhance", 5)
+def expand(text: str) -> str:
+    text = re.sub(r'<bars max="([\d.]+)">(.*?)</bars>', _bars, text, flags=re.S)
+    text = re.sub(r'<dots on="(\d+)" kind="(\w+)"></dots>', _dots, text)
+    text = re.sub(r"<ask>(.*?)</ask>", _ask, text, flags=re.S)
+    return re.sub(r"<say>(.*?)</say>", r"<blockquote><b>Say it like this</b>\1</blockquote>", text, flags=re.S)
 
 
-def _split_qa(text: str) -> str:
-    """'**Q ...**\\n**A:**' is one paragraph in markdown. Split it so Q and A can be styled apart."""
-    return re.sub(r"\n(\*\*A:\*\*)", r"\n\n\1", text)
+def read_page(path: Path) -> Page:
+    text = path.read_text()
+    title = re.search(r"<h1>(.*?)</h1>", text, re.S)
+    lead = re.search(r'<p class="lead">(.*?)</p>', text, re.S)
+    if not title or not lead:
+        raise SystemExit(f"{path.name} needs an <h1> and a <p class=\"lead\">")
+    return Page(path.stem, title[1].strip(), lead[1].strip(), expand(text[lead.end():]))
 
 
-def _link_glossary_lessons(text: str, pages: list[Page]) -> str:
-    """Glossary rows end in '[6]' or '[2, 4]'. Turn those into links to the lessons."""
-    by_num = {int(p.number): p.href for p in pages if p.number}
-
-    def fix(line: str) -> str:
-        if not line.startswith("|"):
-            return line
-        cells = line.rstrip().rstrip("|").rsplit("|", 1)
-        m = LESSON_REF.search(cells[-1]) if len(cells) == 2 else None
-        if not m:
-            return line
-        links = ", ".join(f"[L{n.strip()}]({by_num[int(n)].replace('.html', '.md')})"
-                          for n in m.group(1).split(",") if int(n) in by_num)
-        return f"{cells[0]}|{cells[1][:m.start()]}{links} |"
-
-    return "\n".join(fix(line) for line in text.splitlines())
-
-
-def render(text: str, pages: list[Page]) -> tuple[str, list[tuple[str, str]], list[str]]:
-    ext = Enhance({p.href for p in pages})
-    md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc", ext],
-                           extension_configs={"toc": {"toc_depth": "2"}})
-    body = md.convert(text)
-    toc = [(t["id"], t["name"]) for t in md.toc_tokens]
-    return body, toc, ext.processor.figures if ext.processor else []
-
-
-def strip_title(text: str) -> tuple[str, str]:
-    lines = text.splitlines()
-    first = next(i for i, line in enumerate(lines) if line.startswith("# "))
-    title = re.sub(r"^Lesson \d+\s*[—-]\s*", "", lines[first][2:].strip())
-    rest = lines[first + 1:]
-    while rest and rest[0].strip() in ("", "---"):
-        rest = rest[1:]
-    return title, "\n".join(rest)
-
-
-FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400"
-         "&family=IBM+Plex+Mono&display=swap")
-
-
-def shell(*, title: str, main: str, description: str) -> str:
+def shell(title: str, main: str) -> str:
+    font = base64.b64encode((ASSETS / "atkinson-hyperlegible-next.woff2").read_bytes()).decode()
+    face = ('@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400 800;'
+            f"src:url(data:font/woff2;base64,{font}) format('woff2')}}")
+    plain = html.escape(html.unescape(re.sub(r"<[^>]+>", "", title)))
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(description)}">
-<link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="style.css">
+<title>{plain}</title>
+<style>{face}
+{(ASSETS / "style.css").read_text()}</style>
 </head>
 <body>
 <main>
 {main}
 </main>
-<script src="app.js"></script>
+<script>{(ASSETS / "app.js").read_text()}</script>
 </body>
 </html>
 """
 
 
-def lesson_page(page: Page, pages: list[Page]) -> str:
-    title, text = strip_title((LEARN / page.source).read_text())
-    if page.source == "glossary.md":
-        text = _link_glossary_lessons(text, pages)
-    body, _, _ = render(_split_qa(text), pages)
-    i = pages.index(page)
-    prev_p, next_p = (pages[i - 1] if i else None), (pages[i + 1] if i + 1 < len(pages) else None)
-    lessons = sum(1 for p in pages if p.number)
-    where = f"Lesson {int(page.number)} of {lessons}" if page.number else "Reference"
-    search = ('<input class="filter" type="search" placeholder="Find a word" aria-label="Find a word">'
-              if page.source == "glossary.md" else "")
-    prev_link = f'<a href="{prev_p.href}">← {html.escape(prev_p.title)}</a>' if prev_p else "<span></span>"
-    next_link = f'<a href="{next_p.href}">{html.escape(next_p.title)} →</a>' if next_p else "<span></span>"
-    main = f"""<nav class="top"><a href="index.html">All lessons</a><span>{where}</span></nav>
-<h1>{html.escape(title)}</h1>
-{search}
-{body}
-<nav class="pager">{prev_link}{next_link}</nav>"""
-    return shell(title=title, main=main, description=page.outcome)
+def page_html(page: Page, following: Page | None, count: int) -> str:
+    where = f"Lesson {page.number} of {count}" if page.number else f"{page.minutes} min"
+    onward = (f'<a class="next" href="{following.href}"><span>Next lesson, {following.minutes} min</span>'
+              f"<b>{following.title}</b></a>" if following else "")
+    return shell(page.title, f"""<nav class="top"><a href="index.html">All lessons</a><span>{where}</span></nav>
+<h1>{page.title}</h1>
+<p class="lead">{page.summary}</p>
+{page.body}
+{onward}
+<a class="back" href="index.html">All lessons</a>""")
 
 
-def _inline_code(text: str) -> str:
-    return re.sub(r"`(.+?)`", r"<code>\1</code>", html.escape(text))
+def glossary_html() -> str:
+    text = (LEARN / "glossary.md").read_text()
+    table = markdown.markdown(text[text.index("| Word"):], extensions=["tables"])
+    table = re.sub(r"\s*\[(\d+(?:, \d+)*)\]</td>", r' <span class="note">Lesson \1</span></td>', table)
+    return shell("Glossary", f"""<nav class="top"><a href="index.html">All lessons</a><span>Glossary</span></nav>
+<h1>Glossary</h1>
+<p class="lead">Every word we use, in one line.</p>
+<input type="search" placeholder="Find a word" aria-label="Find a word">
+{table}""")
 
 
-def index_page(pages: list[Page]) -> str:
-    readme = (LEARN / "README.md").read_text()
-    guide, _, _ = render("## How to use these files" + readme.split("## How to use these files", 1)[1], pages)
-    rows = "\n".join(
-        f'<li><a href="{p.href}"><span class="n">{p.number or "—"}</span>'
-        f'<span class="t">{html.escape(p.title)}</span><span class="m">{html.escape(p.time)}</span></a>'
-        f'<p>{_inline_code(p.outcome)}</p></li>'
-        for p in pages)
-    main = f"""<h1>Learn the project from zero</h1>
-<p class="lead">Machine-learning intrusion detection, explained in 15 lessons. Read them in order.
-Each one ends with questions to check yourself and the questions the team has asked.</p>
-<ol class="index">
-{rows}
-</ol>
-{guide}"""
-    return shell(title="Learn the project", main=main,
-                 description="Lessons that teach the ML intrusion-detection project from zero.")
+def index_html(lessons: list[Page]) -> str:
+    items = "".join(f'<li><a href="{p.href}"><span class="num">{p.number}</span><span><b>{p.title}</b>'
+                    f'<small>{p.summary}</small></span><span class="time">{p.minutes} min</span></a></li>'
+                    for p in lessons)
+    total = sum(p.minutes for p in lessons)
+    return shell("Our project, explained", f"""<h1>Catching network attacks with machine learning</h1>
+<p class="lead">Our graduation project in {len(lessons)} short lessons. All of them together take about {total} minutes.</p>
+<h2>Lessons</h2>
+<ol class="index">{items}</ol>
+<p><a href="glossary.html">Glossary: every word in one line</a></p>""")
 
 
 def main() -> None:
-    pages = read_index()
+    lessons = [read_page(p) for p in sorted(LESSONS.glob("[0-9][0-9]-*.html"))]
+    extras = [read_page(p) for p in sorted(LESSONS.glob("[!0-9]*.html"))]  # built, but not in the index
+    if not lessons:
+        raise SystemExit(f"No lessons found in {LESSONS}")
     if OUT.exists():
         shutil.rmtree(OUT)
-    (OUT / "figures").mkdir(parents=True)
-    for asset in ("style.css", "app.js"):
-        shutil.copy(ASSETS / asset, OUT / asset)
-    (OUT / "index.html").write_text(index_page(pages))
-    used = set()
-    for page in pages:
-        out = lesson_page(page, pages)
-        used.update(re.findall(r'src="figures/([\w.-]+\.png)"', out))
-        (OUT / page.href).write_text(out)
-    for name in sorted(used):
-        shutil.copy(FIGURES / name, OUT / "figures" / name)
-    print(f"Built {len(pages) + 1} pages and {len(used)} charts into {OUT}")
+    OUT.mkdir()
+    for page, following in zip(lessons, [*lessons[1:], None]):
+        (OUT / page.href).write_text(page_html(page, following, len(lessons)))
+    for page in extras:
+        (OUT / page.href).write_text(page_html(page, None, len(lessons)))
+    (OUT / "glossary.html").write_text(glossary_html())
+    (OUT / "index.html").write_text(index_html(lessons))
+    print(f"Built {len(lessons)} lessons, {len(extras)} extra pages, the glossary and the index into {OUT}")
 
 
 if __name__ == "__main__":

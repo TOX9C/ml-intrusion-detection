@@ -22,12 +22,15 @@ Read the lessons **in order**. Each one builds on the one before it.
 | 15 | [The report, the meeting and the defense](15-report-and-defense.md) | The 60-second story, who presents what, and answers to hard questions | — | 30 min |
 | — | [Glossary](glossary.md) | Every word, in one line | — | reference |
 
-## Read it as a website
+## Start with the short version
 
-Open **`learn/html/index.html`** in any browser (double-click it). Same lessons, plus the charts shown
-inside each lesson, previous / next links, and a search box on the glossary.
+Open **`learn/html/index.html`** in any browser (double-click it). It has the same 15 lessons, rewritten to be
+short and visual, about 3 minutes each. Each page is one self-contained file, so you can send a single lesson
+to a teammate and it opens offline.
 
-The `.md` files are the source. After changing one (for example, adding a Q&A), rebuild the website:
+The `.md` files in this folder are the **long version**, with more detail and the team's Q&A.
+
+The short lessons are written in `learn/lessons/`. After changing one, rebuild the pages:
 
 ```bash
 ml-ids/.venv/bin/python learn/build_site.py     # needs: pip install markdown

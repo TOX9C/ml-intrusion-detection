@@ -1,0 +1,16 @@
+<h1>Every choice we made</h1>
+<p class="lead">If someone asks "why did you do it that way?", the answer is here.</p>
+<p>Open each one after you try to answer it yourself.</p>
+<ask>
+Why UNSW-NB15? | It has official train and test files, it fits on a laptop, and it is newer than KDD99. Lesson 3.
+Why a second dataset? | To check that our method was not only good on one dataset. We used a corrected version of CIC-IDS2017 and changed nothing in the method. Lesson 14.
+Why learn from labelled attacks? | The project asks us to separate normal traffic from categories of attacks, and that needs labels. The weak point is attacks it has never seen. Lesson 14.
+Why these four algorithms? | Two simple ones to compare against (Logistic Regression, Decision Tree) and two strong ones for tables (Random Forest, XGBoost). Lesson 5.
+Why macro-F1? | Accuracy hides rare attacks. Macro-F1 counts all ten types equally. Lesson 6.
+Why the official split and not a random 80/20? | Copies of the same flow can land on both sides of a random split, which makes the score look better than it is. Lesson 4.
+How did you handle rare attacks? | We tried four ways with two models. Square-root class weights won. SMOTE, which invents extra rows, did not beat them. Lesson 9.
+Why 30 features? | They scored the same as all 42 when we compared them on training data. Our rule was to take the smallest set within 0.01 of the best. Lesson 10.
+How did you pick the settings? | We tried 16 combinations with cross-validation on the training data. Lesson 12.
+How did you avoid cheating with the test set? | Every choice was made on training data only. The test set was used to report scores, not to choose. Lesson 9.
+Which tools? | Python, pandas, scikit-learn, XGBoost and imbalanced-learn. All free.
+</ask>

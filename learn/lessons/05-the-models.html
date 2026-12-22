@@ -1,0 +1,50 @@
+<h1>The four algorithms</h1>
+<p class="lead">We tried four, from simple to strong. XGBoost won, and it is our final model.</p>
+
+<div class="pick" data-for="models"><button>Logistic Regression</button><button>Decision Tree</button><button>Random Forest</button><button>XGBoost</button></div>
+<div id="models">
+<div class="pane"><svg viewBox="0 0 640 210" role="img" aria-label="Three features, each multiplied by a weight, added into one score.">
+  <g fill="#20303c"><rect x="20" y="15" width="150" height="44" rx="8"/><rect x="20" y="80" width="150" height="44" rx="8"/><rect x="20" y="145" width="150" height="44" rx="8"/><rect x="430" y="75" width="180" height="54" rx="8"/></g>
+  <text x="95" y="42" text-anchor="middle">bytes</text><text x="95" y="107" text-anchor="middle">packets</text><text x="95" y="172" text-anchor="middle">time</text><text x="520" y="107" text-anchor="middle">add up the points</text>
+  <g stroke="#c3d0d9" fill="none"><path d="M175 37L425 95" stroke-width="7"/><path d="M175 102H425" stroke-width="2"/><path d="M175 167L425 110" stroke-width="4"/></g>
+</svg><h3>Give each number some points</h3><p>Each feature adds or removes points for each attack type. The most points wins. Fast and simple, but it cannot learn "this is high <b>and</b> that is low", which attacks often need.</p></div>
+<div class="pane"><svg viewBox="0 0 640 210" role="img" aria-label="A tree of yes or no questions leading to an answer.">
+  <g stroke="#5d7485" stroke-width="2"><path d="M320 45L170 95M320 45L470 95M170 125L90 170M170 125L250 170"/></g>
+  <g fill="#20303c"><rect x="225" y="10" width="190" height="40" rx="8"/><rect x="85" y="90" width="170" height="40" rx="8"/></g><rect x="400" y="90" width="140" height="40" rx="8" fill="#3f9fd8"/><rect x="25" y="165" width="130" height="40" rx="8" fill="#d08327"/><rect x="190" y="165" width="130" height="40" rx="8" fill="#d08327"/>
+  <text x="320" y="35" text-anchor="middle">Nothing came back?</text><text x="170" y="115" text-anchor="middle">Is it DNS?</text>
+  <g style="fill:#10181e"><text x="470" y="115" text-anchor="middle" style="fill:#10181e">Normal</text><text x="90" y="190" text-anchor="middle" style="fill:#10181e">Generic</text><text x="255" y="190" text-anchor="middle" style="fill:#10181e">DoS</text></g>
+  <text x="225" y="78" class="soft" text-anchor="end">yes</text><text x="415" y="78" class="soft">no</text>
+</svg><h3>Twenty questions</h3><p>It asks yes/no questions until it reaches an answer. It finds the best questions by itself. This tree is a made-up example. One tree alone tends to memorize its training data.</p></div>
+<div class="pane"><svg viewBox="0 0 640 210" role="img" aria-label="Many trees each give a vote. The most common vote wins.">
+  <g fill="none" stroke="#c3d0d9" stroke-width="3"><path id="t" d="M70 30L40 70M70 30L100 70M40 70L25 105M40 70L55 105M100 70L85 105M100 70L115 105"/><use href="#t" x="130"/><use href="#t" x="260"/><use href="#t" x="390"/></g><text x="565" y="75" class="soft">200 trees</text>
+  <g><rect x="25" y="125" width="90" height="34" rx="8" fill="#d08327"/><rect x="155" y="125" width="90" height="34" rx="8" fill="#d08327"/><rect x="285" y="125" width="90" height="34" rx="8" fill="#3f9fd8"/><rect x="415" y="125" width="90" height="34" rx="8" fill="#d08327"/></g>
+  <text x="70" y="147" text-anchor="middle" style="fill:#10181e">Attack</text><text x="200" y="147" text-anchor="middle" style="fill:#10181e">Attack</text><text x="330" y="147" text-anchor="middle" style="fill:#10181e">Normal</text><text x="460" y="147" text-anchor="middle" style="fill:#10181e">Attack</text>
+  <text x="265" y="195" text-anchor="middle">3 votes to 1: Attack</text>
+</svg><h3>Two hundred trees vote</h3><p>Each tree studies a different random part of the data. One can be wrong, but their mistakes cancel out. Like asking 200 doctors instead of one.</p></div>
+<div class="pane"><svg viewBox="0 0 640 210" role="img" aria-label="Trees in a chain. Each one gets the mistakes of the one before it, so the mistakes shrink.">
+  <g fill="none" stroke="#c3d0d9" stroke-width="3"><path id="u" d="M70 20L40 60M70 20L100 60M40 60L25 95M40 60L55 95M100 60L85 95M100 60L115 95"/><use href="#u" x="180"/><use href="#u" x="360"/></g>
+  <g stroke="#a9bac6" stroke-width="2"><path d="M135 58h45M315 58h45M495 58h45"/></g><g fill="#a9bac6"><path d="M190 58l-12-7v14zM370 58l-12-7v14zM550 58l-12-7v14z"/></g><text x="562" y="64" class="soft">600 trees</text>
+  <g fill="#d08327"><rect x="25" y="125" width="110" height="16" rx="4"/><rect x="205" y="125" width="62" height="16" rx="4"/><rect x="385" y="125" width="30" height="16" rx="4"/></g><text x="25" y="170">mistakes left</text><text x="205" y="170">fewer</text><text x="385" y="170">fewer still</text>
+</svg><h3>Each tree fixes the last one's mistakes</h3><p>The trees are built one after another. Each new one focuses on what is still wrong, like a student who reviews only the questions they missed.</p></div>
+</div>
+
+<h2>How they scored</h2>
+<p class="key">Average score over the ten types (macro-F1, 1 is perfect)</p>
+<bars max="1">
+Logistic Regression | 0.356
+Decision Tree | 0.489
+Random Forest | 0.512
+XGBoost, final | 0.531 | best
+</bars>
+<p>The big jump is from the first to the second. It shows that attacks are <b>combinations</b> of numbers, and trees can see combinations.</p>
+
+<h2>Why no deep learning?</h2>
+<p>Our data is a table of numbers. On tables, a well-known 2022 study found that tree models still beat neural networks. They also train in minutes and can explain their answers.</p>
+
+<say>We compared Logistic Regression, Decision Tree, Random Forest and XGBoost. XGBoost was best, because each tree corrects the mistakes of the one before.</say>
+
+<h2>Check yourself</h2>
+<ask>
+What is the difference between Random Forest and XGBoost? | Random Forest trees work separately and vote. XGBoost trees come one after another, and each one fixes earlier mistakes.
+Why train a weak model like Logistic Regression? | It is a baseline. Without it we could not say how much the stronger models really add.
+</ask>

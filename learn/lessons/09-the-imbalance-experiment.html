@@ -1,0 +1,57 @@
+<h1>Helping the rare attacks</h1>
+<p class="lead">We tested four ways to stop the model from ignoring rare attacks. The middle one won.</p>
+
+<h2>Four ways to train</h2>
+<p>Choose one and watch the weak attack types. These are XGBoost's F1 scores on the test set.</p>
+<div class="pick" data-for="weights"><button>Do nothing</button><button>Balanced weights</button><button>Square-root weights</button><button>SMOTE</button></div>
+<div id="weights">
+<div class="pane"><p>Every flow counts the same. Highest accuracy of the four (0.764), because it is good at Normal.</p><bars max="1">
+DoS | 0.20 | attack
+Analysis | 0.06 | attack
+Backdoor | 0.04 | attack
+Worms | 0.51 | attack
+Average of all ten | 0.512 | best
+</bars></div>
+<div class="pane"><p>Mistakes on rare types cost much more. A Worms mistake costs about 300 times a Generic one.</p><bars max="1">
+DoS | 0.26 | attack
+Analysis | 0.11 | attack
+Backdoor | 0.09 | attack
+Worms | 0.63 | attack
+Average of all ten | 0.517 | best
+</bars></div>
+<div class="pane"><p><b>The winner.</b> Halfway: a Worms mistake costs about 17 times a Generic one. DoS improves a lot.</p><bars max="1">
+DoS | 0.35 | attack
+Analysis | 0.12 | attack
+Backdoor | 0.05 | attack
+Worms | 0.57 | attack
+Average of all ten | 0.525 | best
+</bars></div>
+<div class="pane"><p>Invents extra rows for rare types. The invented rows overlap with other types, so they did not help much.</p><bars max="1">
+DoS | 0.20 | attack
+Analysis | 0.08 | attack
+Backdoor | 0.06 | attack
+Worms | 0.49 | attack
+Average of all ten | 0.505 | best
+</bars></div>
+</div>
+
+<h2>How we chose without cheating</h2>
+<p>If we try eight setups and keep the best exam score, the exam helped us choose. So we made small practice exams from the training data. This is called <b>cross-validation</b>.</p>
+<svg viewBox="0 0 640 170" role="img" aria-label="Training data is cut in three parts. Each part takes one turn as the quiz while the other two are studied.">
+  <g fill="#20303c"><rect x="110" y="5" width="165" height="40" rx="8"/><rect x="285" y="5" width="165" height="40" rx="8"/><rect x="110" y="60" width="165" height="40" rx="8"/><rect x="460" y="60" width="165" height="40" rx="8"/><rect x="285" y="115" width="165" height="40" rx="8"/><rect x="460" y="115" width="165" height="40" rx="8"/></g>
+  <g fill="#c3d0d9"><rect x="460" y="5" width="165" height="40" rx="8"/><rect x="285" y="60" width="165" height="40" rx="8"/><rect x="110" y="115" width="165" height="40" rx="8"/></g>
+  <g text-anchor="middle"><text x="192" y="30">study</text><text x="367" y="30">study</text><text x="192" y="85">study</text><text x="542" y="85">study</text><text x="367" y="140">study</text><text x="542" y="140">study</text><text x="542" y="30" style="fill:#17222b">quiz</text><text x="367" y="85" style="fill:#17222b">quiz</text><text x="192" y="140" style="fill:#17222b">quiz</text></g>
+  <text x="0" y="30" class="soft">Round 1</text><text x="0" y="85" class="soft">Round 2</text><text x="0" y="140" class="soft">Round 3</text>
+</svg>
+<p>The best average quiz score wins: 0.643 for square-root weights, 0.623 for the next one. Identical flows always stay in the same part, so no flow is studied and quizzed at the same time.</p>
+
+<h2>What nothing could fix</h2>
+<p>Backdoor stayed bad in every setup. The next lesson shows why.</p>
+
+<say>We compared four imbalance methods with two models, using cross-validation on the training data. XGBoost with square-root class weights won.</say>
+
+<h2>Check yourself</h2>
+<ask>
+Why not pick the setup with the best test score? | Then the test helped us choose, and the score is no longer an honest exam.
+Why did "do nothing" get the best accuracy? | It focuses on Normal, which is almost half of the test, and pays less attention to rare attacks.
+</ask>

@@ -1,0 +1,36 @@
+<h1>What a good score means</h1>
+<p class="lead">Accuracy can lie. We use macro-F1, which counts every attack type equally.</p>
+
+<h2>The laziest model in the world</h2>
+<p>It ignores the data and always answers "Normal".</p>
+<bars max="1">
+Accuracy | 0.449=45%
+Attacks caught | 0=0%
+Macro-F1 | 0.062=0.06
+</bars>
+<p>45% accuracy for doing nothing, because 45% of the test is normal. If traffic were 99% normal, it would score 99%. Macro-F1 gives it almost zero, which is what it deserves.</p>
+
+<h2>Two questions to ask any alarm</h2>
+<p>Imagine a house alarm. 20 burglars and 80 cats walk past. Move the slider to make it more jumpy.</p>
+<label for="jumpy" class="note">How jumpy the alarm is</label>
+<input type="range" id="jumpy" min="0" max="5" value="2">
+<p>It rang for <b id="caught"></b> and <b id="false"></b>.</p>
+<ul class="bars">
+<li><span class="label">Recall</span><span class="track"><span class="fill" id="recall-b"></span></span><span class="value" id="recall-v"></span></li>
+<li><span class="label">Precision</span><span class="track"><span class="fill" id="precision-b"></span></span><span class="value" id="precision-v"></span></li>
+<li class="best"><span class="label">F1</span><span class="track"><span class="fill" id="f1-b"></span></span><span class="value" id="f1-v"></span></li>
+</ul>
+<ul><li><b>Recall:</b> of all the burglars, how many did we catch?</li>
+<li><b>Precision:</b> when it rings, how often is it really a burglar?</li>
+<li><b>F1:</b> one number for both. It is only high when <b>both</b> are high.</li></ul>
+
+<h2>Macro-F1</h2>
+<p>We have ten types, so we get ten F1 scores. <b>Macro-F1 is their plain average.</b> Worms, with 44 test flows, counts as much as Normal, with 37,000. A model cannot hide a weak class behind a big one.</p>
+
+<say>We report macro-F1 instead of accuracy because the classes are very uneven. A model that always says Normal gets 45% accuracy but only 0.06 macro-F1.</say>
+
+<h2>Check yourself</h2>
+<ask>
+A model has 99% accuracy on traffic that is 99% normal. Is it good? | You can't tell. It may be answering "Normal" every time.
+Recall is high and precision is low. What does the alarm do? | It catches most burglars but also rings for many cats: lots of false alarms.
+</ask>

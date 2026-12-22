@@ -1,0 +1,42 @@
+<h1>Our data: UNSW-NB15</h1>
+<p class="lead">A public set of real attacks launched on purpose in a lab, so every flow comes with the right answer.</p>
+
+<h2>Where it comes from</h2>
+<p>In 2015, researchers at UNSW Canberra in Australia built a lab network. A machine produced normal traffic and launched nine kinds of attack. Because they launched the attacks themselves, they knew which flows were attacks.</p>
+
+<h2>Some attacks are very rare</h2>
+<p class="key">Flows we train on</p>
+<bars max="56000">
+Normal | 56000=56,000 | normal
+Generic | 40000=40,000 | attack
+Exploits | 33393=33,393 | attack
+Fuzzers | 18184=18,184 | attack
+DoS | 12264=12,264 | attack
+Reconnaissance | 10491=10,491 | attack
+Analysis | 2000=2,000 | attack
+Backdoor | 1746=1,746 | attack
+Shellcode | 1133=1,133 | attack
+Worms | 130 | attack
+</bars>
+<p>For every Worms flow there are about 430 normal ones. This is called <b>class imbalance</b>. A lazy model can ignore Worms and still look good, so it shapes everything we do later.</p>
+
+<h2>Why this dataset</h2>
+<ul>
+<li><b>It has an official exam.</b> The authors published fixed training and test files. We did not choose the test, so nobody can say we picked an easy one.</li>
+<li><b>It fits on a laptop.</b></li>
+<li><b>The older choice is too old.</b> KDD99 and NSL-KDD use traffic from the 1990s.</li>
+</ul>
+<p>We also tested on a second dataset, CIC-IDS2017. That is lesson 14.</p>
+
+<h2>Its weak points</h2>
+<p>Say these yourself before anyone asks.</p>
+<ul><li>It is lab traffic from one attack tool. Real networks are messier.</li>
+<li>Normal flows are 32% of the training file but 45% of the test file, so the exam is a bit different from the book.</li></ul>
+
+<say>We use UNSW-NB15 with its official train and test files, so our score can be compared with other people who use the same files.</say>
+
+<h2>Check yourself</h2>
+<ask>
+Why does the official split matter? | Everyone is tested on the same flows, so scores can be compared, and we could not choose an easy test.
+What is class imbalance? | Some types have far more examples than others. Normal has 56,000 and Worms has 130.
+</ask>

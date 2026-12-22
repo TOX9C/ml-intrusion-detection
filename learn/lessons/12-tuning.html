@@ -1,0 +1,38 @@
+<h1>Turning the knobs</h1>
+<p class="lead">We tried 16 different settings for XGBoost. It barely helped, and that taught us something.</p>
+
+<h2>What a setting is</h2>
+<p>Some things the model learns by itself. Others we choose before it starts:</p>
+<ul><li>How many trees to build</li><li>How many questions each tree may ask in a row</li><li>How big a correction each new tree makes</li></ul>
+<p>Trying different values is called <b>tuning</b>. There were 1,620 combinations, so we tried 15 random ones plus the default.</p>
+
+<h2>What happened</h2>
+<p class="key">Quiz score (cross-validation)</p>
+<bars max="1">
+Default settings | 0.628
+Best settings found | 0.640 | best
+</bars>
+<p class="key">Exam score (test set)</p>
+<bars max="1">
+Default settings | 0.535 | best
+Best settings found | 0.531
+</bars>
+<p>A little better on the quiz, a little worse on the exam. In other words, no real change.</p>
+<p>We still report 0.531. Our rule was that the quiz decides. Going back to the default because the exam liked it more would be using the exam to choose.</p>
+
+<h2>What actually moved the score</h2>
+<p class="key">Biggest change in macro-F1</p>
+<bars max="0.07">
+How we handle rare attacks | 0.07 | best
+Which features we use | 0.03
+Tuning the settings | 0.01
+</bars>
+<p>How we treat the data mattered 3 to 7 times more than tuning the model.</p>
+
+<say>Tuning gave no real gain. Decisions about the data changed the score 3 to 7 times more than the model's settings did.</say>
+
+<h2>Check yourself</h2>
+<ask>
+The default scored higher on the test. Why not use it? | We decided before testing that cross-validation picks. Changing that afterwards would be choosing by the exam.
+Is it bad that tuning did not help? | No. It tells us the limit is the data, not the settings.
+</ask>

@@ -1,0 +1,41 @@
+<h1>What the first results told us</h1>
+<p class="lead">The most accurate model was not the best one, and one attack type was swallowing the others.</p>
+
+<h2>Accuracy picks the wrong winner</h2>
+<p class="key">Accuracy</p>
+<bars max="1">
+Decision Tree | 0.724 | best
+Random Forest | 0.695
+Logistic Regression | 0.620
+</bars>
+<p class="key">Macro-F1</p>
+<bars max="1">
+Random Forest | 0.512 | best
+Decision Tree | 0.489
+Logistic Regression | 0.356
+</bars>
+<p>The tree is better at Normal, which is almost half the test, so its accuracy goes up. The forest is better at several rare attacks. For security, the forest is the better choice, and only macro-F1 shows it.</p>
+
+<h2>Spotting an attack is easier than naming it</h2>
+<bars max="1">
+Attack or not? | 0.889 | best
+Which of the ten? | 0.512
+</bars>
+<p>If a DoS attack is called "Backdoor", the alarm still rang. The name was wrong, but the attack was noticed.</p>
+
+<h2>The Backdoor problem</h2>
+<p>There are 4,089 real DoS flows in the test. This is what the Random Forest called them:</p>
+<bars max="4089">
+Backdoor | 2378=58% | attack
+DoS (correct) | 746=18% | attack
+Something else | 965=24% | attack
+</bars>
+<p>To help rare attacks, we had told the model that mistakes on rare types cost much more. Backdoor is rare, and it often looks the same as DoS. So the model shouted "Backdoor!" whenever it was unsure. We had pushed too hard. Lesson 9 is how we fixed it.</p>
+
+<say>Our first models showed that the class weights were too strong: 58% of DoS flows were called Backdoor. That is why we ran the next experiment.</say>
+
+<h2>Check yourself</h2>
+<ask>
+Why did the tree win on accuracy but lose on macro-F1? | It is better at Normal, the biggest class. Macro-F1 counts all ten types equally.
+Why did the model call DoS flows Backdoor? | The two look alike, and mistakes on the rarer Backdoor were set to cost more.
+</ask>

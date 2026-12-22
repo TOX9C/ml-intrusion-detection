@@ -1,0 +1,43 @@
+<h1>How a machine learns this</h1>
+<p class="lead">Show it many flows with the right answer. Then test it on flows it has never seen.</p>
+
+<h2>You try first</h2>
+<p>Here are three real flows with their answers.</p>
+<div class="flow"><dl><div><dt>Type</dt><dd>remote login (ssh)</dd></div><div><dt>Packets out / back</dt><dd>30 / 26</dd></div><div><dt>Bytes out / back</dt><dd>3,624 / 5,578</dd></div></dl><p><span class="n">Normal</span></p></div>
+<div class="flow"><dl><div><dt>Type</dt><dd>name lookup (dns)</dd></div><div><dt>Packets out / back</dt><dd>2 / 0</dd></div><div><dt>Bytes out / back</dt><dd>114 / 0</dd></div></dl><p><span class="a">Attack</span> (Generic)</p></div>
+<div class="flow"><dl><div><dt>Type</dt><dd>unknown</dd></div><div><dt>Packets out / back</dt><dd>2 / 0</dd></div><div><dt>Bytes out / back</dt><dd>200 / 0</dd></div></dl><p><span class="a">Attack</span> (DoS)</p></div>
+<p>Now these have no answers. What do you think?</p>
+<div class="flow" data-guess="normal"><dl><div><dt>Type</dt><dd>file transfer</dd></div><div><dt>Packets out / back</dt><dd>8 / 12</dd></div><div><dt>Bytes out / back</dt><dd>424 / 8,824</dd></div></dl>
+<div class="pick"><button data-say="normal">Normal</button><button data-say="attack">Attack</button></div><p class="result" aria-live="polite" data-why="It is normal: a real two-way conversation, with a big answer coming back."></p></div>
+<div class="flow" data-guess="attack"><dl><div><dt>Type</dt><dd>unknown</dd></div><div><dt>Packets out / back</dt><dd>2 / 0</dd></div><div><dt>Bytes out / back</dt><dd>1,006 / 0</dd></div></dl>
+<div class="pick"><button data-say="normal">Normal</button><button data-say="attack">Attack</button></div><p class="result" aria-live="polite" data-why="It is an attack (Fuzzers): data goes out and nothing ever comes back."></p></div>
+<div class="flow" data-guess="attack"><dl><div><dt>Type</dt><dd>email (pop3)</dd></div><div><dt>Packets out / back</dt><dd>20 / 26</dd></div><div><dt>Bytes out / back</dt><dd>960 / 9,604</dd></div></dl>
+<div class="pick"><button data-say="normal">Normal</button><button data-say="attack">Attack</button></div><p class="result" aria-live="polite" data-why="It is an attack (Exploits) that looks normal. This is why the problem is hard, and why the model looks at more numbers than these."></p></div>
+<p>You just did machine learning. You saw examples, found a pattern, and guessed.</p>
+
+<h2>The words for what you did</h2>
+<table><tbody>
+<tr><td><b>Features</b></td><td>The numbers: bytes, packets, time. We have 42.</td></tr>
+<tr><td><b>Label</b></td><td>The right answer: Normal, DoS, Worms and so on.</td></tr>
+<tr><td><b>Training</b></td><td>Studying flows with the answers shown.</td></tr>
+<tr><td><b>Testing</b></td><td>Guessing on new flows with the answers hidden.</td></tr>
+</tbody></table>
+
+<h2>The test set is a sealed exam</h2>
+<bars max="175341">
+Study from these | 175341=175,341 | best
+Exam | 82332=82,332
+</bars>
+<p>If students see the exam before the test, a perfect grade means nothing. When test data slips into training, it is called <b>data leakage</b>. It is a common way for projects to get a great score that is not real.</p>
+
+<h2>Two versions of the question</h2>
+<ul><li><b>Binary:</b> is this an attack, yes or no? Easier. Our Random Forest gets 89% right.</li>
+<li><b>Multi-class:</b> which of the ten types is it? Much harder. Most of our work is here.</li></ul>
+
+<say>It is supervised learning: we train on labelled flows, then test on a separate set of 82,332 flows.</say>
+
+<h2>Check yourself</h2>
+<ask>
+Why can't we test on the training data? | The model could just remember the answers. That says nothing about new traffic.
+What is overfitting? | Memorizing the training examples instead of learning the pattern. Great on training data, bad on new data.
+</ask>

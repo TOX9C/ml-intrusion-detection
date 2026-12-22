@@ -1,0 +1,53 @@
+<h1>The best score anyone could get</h1>
+<p class="lead">On this data a perfect model would score 0.765, not 1. We measured it, so we know how far we really are.</p>
+
+<h2>Same numbers, different answers</h2>
+<p>This is a real flow from our training data:</p>
+<div class="flow"><dl><div><dt>Type</dt><dd>unknown</dd></div><div><dt>Packets out / back</dt><dd>2 / 0</dd></div><div><dt>Bytes out / back</dt><dd>200 / 0</dd></div><div><dt>Lasted</dt><dd>0.000009 s</dd></div></dl></div>
+<p>It appears <b>188 times</b> with all 42 numbers identical. These are the labels it has:</p>
+<bars max="76">
+Exploits | 76 | attack
+DoS | 66 | attack
+Backdoor | 10 | attack
+Fuzzers | 10 | attack
+Analysis | 10 | attack
+Reconnaissance | 10 | attack
+Generic | 6 | attack
+</bars>
+<p>A model sees the same thing 188 times, so it must give the same answer 188 times. Even its best answer, Exploits, is wrong for 112 of them.</p>
+
+<h2>So we measured the limit</h2>
+<p>We did this for every group of identical flows in the test set. 6.4% of the test can never be right, whatever model you use.</p>
+<p class="key"><i style="background:var(--score)"></i>Our final model <i class="limit"></i>Best possible</p>
+<bars max="1">
+Average of all ten | 0.531 | best | 0.765
+Generic | 0.984=0.98 | | 0.999
+Reconnaissance | 0.861=0.86 | | 0.948
+Normal | 0.781=0.78 | | 1.0
+Exploits | 0.704=0.70 | | 0.806
+Worms | 0.680=0.68 | | 0.989
+DoS | 0.399=0.40 | | 0.677
+Fuzzers | 0.382=0.38 | | 0.883
+Shellcode | 0.369=0.37 | | 0.999
+Analysis | 0.092=0.09 | | 0.158
+Backdoor | 0.061=0.06 | | 0.190
+</bars>
+<p><b>Analysis and Backdoor are close to impossible</b> here. That is the dataset's limit. <b>Fuzzers and Shellcode</b> have a big gap, so future work should go there.</p>
+
+<h2>Do we need all 42 numbers?</h2>
+<p class="key">Quiz score (cross-validation) by how many features we keep</p>
+<bars max="1">
+All 42 | 0.628
+Top 30 | 0.628 | best
+Top 20 | 0.617
+Top 10 | 0.599
+</bars>
+<p>No. The top 30 do as well as all 42, so we kept 30.</p>
+
+<say>We measured the best possible score on this dataset. It is 0.765, because some flows are identical but have different labels. Our 0.531 should be compared with that, not with 1.</say>
+
+<h2>Check yourself</h2>
+<ask>
+Why can no model reach 1.0 here? | Some flows have the same numbers but different labels. Any answer is wrong for some of them.
+Top 20 had a better test score than top 30. Why didn't you use it? | We chose with training data only. Switching after seeing the test score would be using the exam to choose.
+</ask>

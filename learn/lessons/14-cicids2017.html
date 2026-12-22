@@ -1,0 +1,34 @@
+<h1>A second dataset, and new attacks</h1>
+<p class="lead">The same method scores 0.996 on other data. Then we showed it attacks it had never seen, and it missed almost all of them.</p>
+
+<h2>Same method, different data</h2>
+<p>We took everything we built and ran it on CIC-IDS2017 without changing anything.</p>
+<p class="key"><i style="background:var(--score)"></i>Our score <i class="limit"></i>Best possible</p>
+<bars max="1">
+UNSW-NB15 | 0.531 | | 0.765
+CIC-IDS2017 | 0.996 | best | 1.0
+</bars>
+<p>The model did not get smarter. <b>The data is easier.</b> It has no identical flows with different labels, and each attack was made by a tool that always behaves the same way. This is why many papers on it report 99%.</p>
+
+<h2>What about an attack it never studied?</h2>
+<p>Real attackers invent new things. So we hid one attack type during training, then checked whether the model at least raised an alarm.</p>
+<p class="key">Flows of the hidden attack that raised any alarm</p>
+<bars max="100">
+DDoS | 35=35% | attack
+Brute force | 0.09=0.1% | attack
+Port scan | 0.02=0.02% | attack
+Bot | 0=0% | attack
+</bars>
+<p>It called the others normal. DDoS did better only because it looks like DoS, which the model knew.</p>
+<p>This is the finding to remember. A near-perfect score means "it recognizes attacks it has studied". It does not mean "it protects you from new ones".</p>
+
+<h2>What we would add next</h2>
+<p>A second detector that learns only what <b>normal</b> looks like and flags anything strange. This is called <b>anomaly detection</b>, and it is our main future work.</p>
+
+<say>The same method gets 0.996 on CIC-IDS2017. But when we hid an attack type from training, almost none of it was detected. High scores on known attacks do not mean protection against new ones.</say>
+
+<h2>Check yourself</h2>
+<ask>
+Why is the score so much higher on CIC-IDS2017? | The data is easier: no contradicting labels and very regular attacks. The method is the same.
+Why did the model call unknown attacks normal? | It only knows the attacks it studied. Anything that matches none of them ends up in the biggest group, normal.
+</ask>

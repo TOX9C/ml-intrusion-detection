@@ -1,0 +1,39 @@
+<h1>The final model</h1>
+<p class="lead">It catches almost every attack, but it also raises too many false alarms.</p>
+
+<h2>Out of 100 attacks, it catches 99</h2>
+<dots on="99" kind="attack"></dots>
+<h2>Out of 100 normal flows, it wrongly flags 35</h2>
+<dots on="35" kind="normal"></dots>
+<p>The second picture is our biggest weakness. A real security team would get tired of that many false alarms. Always say both numbers together.</p>
+<p>We also have a simpler yes/no model, a Random Forest that is better balanced. A good real system would use that one to raise the alarm, and this one to name the attack.</p>
+
+<h2>What it is good and bad at</h2>
+<bars max="1">
+Generic | 0.98 | attack
+Reconnaissance | 0.86 | attack
+Normal | 0.78 | normal
+Exploits | 0.70 | attack
+Worms | 0.68 | attack
+DoS | 0.40 | attack
+Fuzzers | 0.38 | attack
+Shellcode | 0.37 | attack
+Analysis | 0.09 | attack
+Backdoor | 0.06 | attack
+</bars>
+<p>The average of these ten is our score: <b>0.531</b>.</p>
+
+<h2>Why did it say that?</h2>
+<p>For each decision we can see which numbers pushed it. The method is called <b>SHAP</b>.</p>
+<ul><li><b>Generic:</b> it is a DNS request with a certain size. Makes sense.</li>
+<li><b>Shellcode:</b> many recent connections to the same port. Makes sense.</li>
+<li><b>Worms:</b> the number of bytes sent. Makes sense, since a worm sends the same payload each time.</li>
+<li><b>Normal:</b> mostly the TTL counter. <b>This one is a lab accident</b>, not real behaviour. Without TTL the score only drops by about 0.01, but we report it as a limitation.</li></ul>
+
+<say>As an alarm, our model catches 99.2% of attacks, but 35% of normal flows also trigger it. Reducing false alarms is our main future work on this dataset.</say>
+
+<h2>Check yourself</h2>
+<ask>
+Why not just say "we catch 99% of attacks"? | It is only half the truth. The model also flags 35% of normal traffic.
+What does SHAP do? | It shows how much each number pushed one decision towards one answer.
+</ask>

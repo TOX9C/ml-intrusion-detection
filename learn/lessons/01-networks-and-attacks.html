@@ -1,0 +1,43 @@
+<h1>What our data describes</h1>
+<p class="lead">Every row in our data is one conversation between two computers, written down as numbers.</p>
+
+<h2>Computers talk in small pieces</h2>
+<svg viewBox="0 0 640 190" role="img" aria-label="A laptop and a server sending packets back and forth. All the packets together are one flow.">
+  <rect x="10" y="50" width="110" height="70" rx="10" fill="#20303c"/><text x="65" y="90" text-anchor="middle">Laptop</text>
+  <rect x="520" y="50" width="110" height="70" rx="10" fill="#20303c"/><text x="575" y="90" text-anchor="middle">Server</text>
+  <g fill="#3f9fd8"><rect x="150" y="62" width="44" height="14" rx="4"/><rect x="230" y="62" width="44" height="14" rx="4"/><rect x="310" y="62" width="44" height="14" rx="4"/><path d="M480 69l-14-8v16z"/></g>
+  <g fill="#c3d0d9"><rect x="440" y="96" width="44" height="14" rx="4"/><rect x="340" y="96" width="44" height="14" rx="4"/><rect x="240" y="96" width="44" height="14" rx="4"/><path d="M155 103l14-8v16z"/></g>
+  <path d="M140 140v12h360v-12" fill="none" stroke="#a9bac6" stroke-width="2"/><text x="320" y="178" text-anchor="middle">all of it together = one flow = one row</text>
+</svg>
+<p>Each small piece is a <b>packet</b>. The whole conversation is a <b>flow</b>. We never read what was said. We only measure it: how long, how much, how often.</p>
+
+<h2>One real row from our data</h2>
+<div class="flow"><dl>
+<div><dt>Lasted</dt><dd>1.0 second</dd></div><div><dt>Type</dt><dd>web page (http)</dd></div>
+<div><dt>Packets out / back</dt><dd>12 / 18</dd></div><div><dt>Bytes out / back</dt><dd>1,580 / 10,168</dd></div>
+</dl><p>Someone asked for a page and got a bigger answer back. Label: <span class="n">Normal</span>.</p></div>
+
+<h2>The nine kinds of attack</h2>
+<div class="pick" data-for="attacks"><button>Reconnaissance</button><button>Exploits</button><button>DoS</button><button>Fuzzers</button><button>Backdoor</button><button>Shellcode</button><button>Worms</button><button>Generic</button><button>Analysis</button></div>
+<div id="attacks">
+<div class="pane"><h3>Reconnaissance</h3><p>Looking around before attacking. Like a thief checking which windows are open.</p></div>
+<div class="pane"><h3>Exploits</h3><p>Using a known bug in some software. Like knowing that one brand of lock is broken.</p></div>
+<div class="pane"><h3>DoS (denial of service)</h3><p>Flooding a service until nobody can use it. Like a thousand people blocking a shop door.</p></div>
+<div class="pane"><h3>Fuzzers</h3><p>Sending random junk to make a program crash. Like shaking a vending machine to see what falls out.</p></div>
+<div class="pane"><h3>Backdoor</h3><p>A hidden way in that skips the login. Like a secret door the attacker built.</p></div>
+<div class="pane"><h3>Shellcode</h3><p>A tiny piece of code that takes control of the machine. The tool used once inside.</p></div>
+<div class="pane"><h3>Worms</h3><p>Malware that copies itself to other machines. Like a disease that spreads by itself.</p></div>
+<div class="pane"><h3>Generic</h3><p>Attacks on encryption that work whatever the cipher is. Like one trick that opens many safes.</p></div>
+<div class="pane"><h3>Analysis</h3><p>A mix of port scans, spam and HTML file attacks. It overlaps a lot with the others, which hurts us later.</p></div>
+</div>
+
+<h2>What we are building</h2>
+<p>An <b>intrusion detection system (IDS)</b> is a security camera for a network: it watches and raises an alarm. Old ones use hand-written rules, and a small change to the attack gets past the rule. Ours learns from examples instead.</p>
+
+<say>Each row is one network flow. We use machine learning to decide whether it is normal, or which of nine attack types it is.</say>
+
+<h2>Check yourself</h2>
+<ask>
+What is the difference between a packet and a flow? | A packet is one small piece. A flow is the whole conversation, and it is one row in our data.
+Why do hand-written rules miss attacks? | The attacker changes a small detail and the rule no longer matches.
+</ask>
