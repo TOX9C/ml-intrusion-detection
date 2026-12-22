@@ -59,6 +59,7 @@ ml-ids/
 │   ├── features.py  feature selection steps (near-copy removal, top-k, TTL removal)
 │   ├── d8.py        the feature-selection experiment, cached in results/d8_*
 │   ├── tuning.py    random search over XGBoost settings, cached in results/tuning_xgboost.csv
+│   ├── pooled.py    our final model under another paper's easier split, for a direct comparison
 │   ├── cicids.py    load + clean + split corrected CIC-IDS2017
 │   ├── d2.py        the same recipe on CIC-IDS2017;  d2_checks.py: port + zero-day checks
 │   └── plots.py     shared chart style

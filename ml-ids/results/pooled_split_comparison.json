@@ -1,0 +1,25 @@
+{
+ "test_rows": 51535,
+ "ours": {
+  "accuracy": 0.8104,
+  "macro_f1": 0.6189,
+  "weighted_f1": 0.8205
+ },
+ "paper": {
+  "accuracy": 0.8343,
+  "macro_f1": 0.5916,
+  "weighted_f1": 0.8161
+ },
+ "ours_per_class_f1": {
+  "Analysis": 0.19,
+  "Backdoor": 0.165,
+  "DoS": 0.488,
+  "Exploits": 0.679,
+  "Fuzzers": 0.671,
+  "Generic": 0.988,
+  "Normal": 0.915,
+  "Reconnaissance": 0.838,
+  "Shellcode": 0.61,
+  "Worms": 0.645
+ }
+}
